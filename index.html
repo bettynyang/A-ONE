@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F8FF">
+  <meta name="description" content="A-ONE 공식 홈페이지 — 다섯 개의 목소리, 하나의 시작.">
+  <title>A-ONE | OFFICIAL WEBSITE</title>
+  <link rel="icon" href="./assets/brand/favicon.png">
+  <style>
+    :root {
+      --soda-blue: #76C7F4;
+      --pale-sky: #F2F8FF;
+      --blue-wash: #E3F1FD;
+      --photo-blue: #D0E6FB;
+      --line: #D5E4F2;
+      --ink: #202C3C;
+      --muted: #50647D;
+      --deep: #285D89;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top:88px; }
+    body { margin: 0; color:var(--ink); background:#fff; font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; line-height:1.65; -webkit-tap-highlight-color:transparent; }
+    [hidden] { display: none!important; }
+    button,a { touch-action: manipulation; }
+    button { font: inherit; color:inherit; cursor:pointer; }
+    a { color: inherit; text-decoration:none; }
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline: 3px solid var(--deep); outline-offset:4px; }
+    img { display: block; max-width:100%; }
+    h1,h2,h3,p { margin: 0; }
+    ::selection { background: var(--photo-blue); }
+    .wrap { width: min(var(--max),calc(100% - 88px)); margin:auto; }
+    .header { height: 76px; background:#ffffffef; backdrop-filter:blur(16px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+    .head { height: 100%; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand img { width: 128px; }
+    .nav { display: flex; gap:28px; align-items:center; }
+    .nav a { font-size: .8125rem; font-weight:800; letter-spacing:.07em; transition:color .2s; }
+    .nav a:hover,.nav a[aria-current=location] { color: var(--deep); }
+    .menu { display: none; place-items:center; min-width:44px; min-height:44px; border:0; background:none; padding:8px; }
+    .menu svg { width: 24px; display:block; }
+    .hero { background: var(--pale-sky); position:relative; overflow:hidden; padding:34px 0 26px; }
+    .hero-top,.section-head,.hero-foot { display: flex; align-items:center; justify-content:space-between; gap:16px; }
+    .micro { font-size: .75rem; letter-spacing:.16em; font-weight:700; color:var(--muted); }
+    .hero-top { margin-bottom: 14px; }
+    .hero-grid { display: grid; grid-template-columns:.8fr 1.2fr; min-height:450px; gap:0; border:1px solid var(--line); background:var(--blue-wash); overflow:hidden; }
+    .hero-copy { padding: clamp(24px,4vw,64px); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; }
+    .hero-copy::before { content: ""; position:absolute; inset:0; z-index:-1; background:linear-gradient(140deg,var(--pale-sky) 12%,var(--blue-wash) 100%); }
+    .hero-copy h1 { font-size: clamp(46px,6.2vw,93px); line-height:.95; font-weight:900; letter-spacing:-.075em; margin:26px 0 20px; }
+    .hero-copy h1 span { display: block; color:var(--deep); }
+    .hero-copy p { font-size: 1rem; color:var(--muted); line-height:1.8; }
+    .eyebrow { display: flex; align-items:center; gap:9px; letter-spacing:.15em; color:var(--deep); font-size:11px; font-weight:800; }
+    .eyebrow::before { content: ""; width:23px; height:2px; background:var(--soda-blue); }
+    .action { display: inline-flex; align-items:center; justify-content:space-between; gap:24px; border:1px solid var(--deep); padding:12px 17px; font-size:11px; font-weight:800; letter-spacing:.09em; width:fit-content; margin-top:28px; background:transparent; transition:background .2s,color .2s; }
+    .action:hover { background: var(--ink); color:white; }
+    .arrow { font-size: 17px; font-weight:400; line-height:1; }
+    .hero-photo { min-height: 450px; position:relative; overflow:hidden; }
+    .photo { position: relative; overflow:hidden; background:linear-gradient(145deg,var(--pale-sky),var(--photo-blue)); isolation:isolate; }
+    .photo img { position: absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; }
+    .photo:not(.has-image) img { opacity: 0; }
+    .photo.has-image .empty { visibility: hidden; }
+    .hero-photo.photo { background: linear-gradient(145deg, var(--blue-wash), var(--photo-blue)); }
+    .photo .empty { position: absolute; inset:0; display:grid; place-content:center; gap:8px; text-align:center; color:var(--muted); }
+    .photo .empty svg { width: 27px; height:27px; margin:auto; stroke-width:1.1; }
+    .photo .empty small { font-size: 10px; letter-spacing:.15em; font-weight:700; }
+    .hero-photo::after { content: ""; position:absolute; inset:17px; border:1px solid #ffffff70; pointer-events:none; z-index:3; }
+    .photo-caption { position: absolute; bottom:25px; left:25px; z-index:4; font-size:10px; color:var(--muted); letter-spacing:.15em; font-weight:700; pointer-events:none; }
+    .hero-foot { padding-top: 19px; }
+    .hero-foot .index { display: flex; align-items:center; gap:10px; font-size:10px; color:var(--muted); }
+    .hero-foot .index i { width: 40px; height:2px; background:var(--soda-blue); }
+    .section { padding: 85px 0; }
+    .section.alt { background: var(--pale-sky); }
+    .section-head { align-items: flex-end; margin-bottom:30px; }
+    .section-head h2 { font-size: clamp(31px,4vw,49px); line-height:1.12; letter-spacing:-.045em; font-weight:850; margin-top:7px; }
+    .section-head p { word-break: keep-all; overflow-wrap:anywhere; font-size:.9375rem; color:var(--muted); max-width:360px; text-align:right; }
+    .sub { font-size: .75rem; letter-spacing:.19em; color:var(--muted); font-weight:800; }
+    .members { display: grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .member { display: flex; flex-direction:column; align-items:stretch; text-align:left; background:none; border:0; padding:0; min-width:0; }
+    .member .photo { width: 100%; flex:none; aspect-ratio:3/4; transition:transform .22s; }
+    .member .photo img { object-position: var(--card-photo-position, center); }
+    .member .photo.has-image .number { padding:3px 6px; background:#fffffff0; }
+    .member:nth-child(even) .photo { background: linear-gradient(145deg,var(--pale-sky),var(--blue-wash)); }
+    @media(hover:hover) {
+      .member:hover .photo { transform: translateY(-4px); }
+    }
+    .number { position: absolute; top:12px; left:14px; z-index:3; font-size:.6875rem; color:var(--muted); letter-spacing:.12em; }
+    .member .photo,.member-meta,.member-meta .member-name,.member-meta .role { display: block; }
+    .member-meta { flex: 1; padding:14px 0 12px; border-bottom:1px solid var(--line); }
+    .member-title { display: flex; align-items:center; justify-content:space-between; gap:7px; }
+    .member-title .stage-name { font-size: 1.5625rem; font-weight:800; letter-spacing:-.045em; line-height:1.15; }
+    .member-symbol { display: inline-block; width:27px; height:27px; object-fit:contain; flex:none; vertical-align:middle; }
+    .detail-info h2 .member-symbol { width: .72em; height:.72em; vertical-align:.015em; margin-left:.07em; }
+    .member-meta .member-name { font-size: .875rem; color:var(--muted); margin-top:7px; }
+    .member-meta .role { font-size: .75rem; letter-spacing:.035em; color:var(--deep); font-weight:800; margin-top:5px; }
+    .you { display: flex; align-items:center; justify-content:space-between; gap:20px; border:1px solid var(--line); padding:23px 28px; margin-top:28px; background:var(--pale-sky); }
+    .you strong { display: inline-flex; align-items:center; gap:9px; font-size:1.5625rem; letter-spacing:-.04em; color:var(--deep); }
+    .you p { font-size: .9375rem; color:var(--muted); }
+    .album-grid { display: grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); gap:clamp(30px,6vw,90px); align-items:center; }
+    .cover { height: auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
+    .album-info h3 { font-size: clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
+    .album-info .desc { font-size: 1rem; color:var(--muted); margin:20px 0 27px; line-height:1.9; }
+    .track-list { list-style: none; margin:0; padding:0; border-top:1px solid var(--line); }
+    .track { border-bottom: 1px solid var(--line); min-height:49px; padding:10px 12px; display:grid; grid-template-columns:2ch minmax(0,1fr) auto; align-items:center; gap:12px; }
+    .track.is-title { background: var(--blue-wash); }
+    .track-number { color: var(--muted); font-size:.8125rem; font-variant-numeric:tabular-nums; }
+    .track-name { font-size: 1rem; font-weight:600; overflow-wrap:anywhere; line-height:1.45; }
+    .is-title .track-name { font-weight: 800; }
+    .track-tag { color: var(--ink); background:var(--soda-blue); font-size:.75rem; letter-spacing:.05em; padding:3px 7px; font-weight:800; }
+    .album-audio { width: 100%; margin-top:15px; }
+    .credits { font-size: 12px; color:var(--muted); margin-top:17px; }
+    .audio-note { font-size: 12px; color:var(--muted); margin-top:12px; }
+    .schedule-list { border-top: 2px solid var(--ink); }
+    .schedule-row { display: grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; padding:22px 5px; border-bottom:1px solid var(--line); }
+    .schedule-row .date { line-height: 1.1; font-size:34px; letter-spacing:-.05em; font-weight:800; color:var(--deep); }
+    .schedule-row .date small { font-size: 11px; letter-spacing:.1em; display:block; margin-bottom:5px; }
+    .schedule-row .event { font-size: 17px; font-weight:700; }
+    .schedule-row .type { font-size: 10px; color:var(--muted); letter-spacing:.1em; margin-bottom:5px; font-weight:bold; }
+    .schedule-row .status { font-size: 11px; color:var(--muted); }
+    .schedule-note { font-size: 12px; color:var(--muted); margin-top:16px; }
+    .media-card { max-width: 609px; }
+    .media-art { aspect-ratio: 16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--photo-blue); color:var(--deep); gap:7px; }
+    .media-art:before,.media-art:after { content: ""; position:absolute; width:70%; height:100%; border:1px solid #ffffff9a; border-radius:50%; transform:rotate(-24deg); pointer-events:none; }
+    .media-art:after { width: 95%; height:120%; }
+    .media-art h3 { font-size: clamp(23px,4vw,41px); letter-spacing:-.06em; z-index:1; }
+    .media-art .sub { z-index: 1; }
+    .media-card h4 { font-size: 15px; margin:13px 0 4px; }
+    .media-card p { font-size: 12px; color:var(--muted); }
+    .notice-list { border-top: 2px solid var(--ink); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; display:flex; align-items:center; gap:18px; padding:20px 4px; cursor:pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary .tag { min-width: 46px; color:var(--muted); font-size:11px; font-weight:800; }
+    summary strong { flex: 1; font-size:15px; font-weight:650; }
+    summary .plus { font-size: 23px; color:var(--muted); font-weight:400; }
+    details[open] .plus { transform: rotate(45deg); }
+    .notice-body { background: var(--pale-sky); padding:22px 25px; margin-bottom:14px; color:var(--muted); font-size:1rem; }
+    .notice-body p+p { margin-top: .45rem; }
+    .footer { background: var(--blue-wash); padding:45px 0 36px; border-top:1px solid var(--line); }
+    .footer-main { display: flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer img { width: 130px; }
+    .footer p { font-size: 11px; color:var(--muted); margin-top:10px; }
+    .footer .note { border-top: 1px solid var(--line); margin-top:28px; padding-top:17px; font-size:11px; line-height:1.8; color:var(--muted); }
+    .footer a { font-size: 11px; letter-spacing:.1em; font-weight:bold; }
+    .dialog { max-width: none; border:0; padding:0; width:min(950px,calc(100% - 40px)); max-height:90vh; max-height:90dvh; overscroll-behavior:contain; background:white; color:var(--ink); box-shadow:0 20px 90px #142a3c33; }
+    .dialog::backdrop { background: #162b3d80; backdrop-filter:blur(5px); }
+    .dialog-header { position: sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:14px 26px; background:#fffffff5; border-bottom:1px solid var(--line); }
+    .dialog-header img { width: 91px; }
+    .close { min-width: 44px; min-height:44px; border:0; background:none; font-size:29px; line-height:1; padding:6px; }
+    .detail-top { display: grid; grid-template-columns:.9fr 1fr; gap:32px; padding:30px; background:var(--pale-sky); }
+    .detail-top .photo { aspect-ratio: 3/4; }
+    .detail-gallery { align-self: center; min-width:0; }
+    .detail-gallery img { display:block; width:100%; height:auto; }
+    .photo-controls { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .photo-controls button { min-width:44px; min-height:44px; border:0; background:none; color:var(--deep); font-size:1.15rem; }
+    .photo-controls button:hover { background:var(--blue-wash); }
+    .photo-controls .micro { font-variant-numeric:tabular-nums; }
+    .detail-info { align-self: center; }
+    .detail-info h2 { font-size: clamp(42px,6vw,70px); line-height:1; letter-spacing:-.06em; margin:12px 0 6px; }
+    .detail-info .korean { color: var(--muted); font-size:16px; }
+    .detail-info .profile-role { font-size: 12px; font-weight:800; color:var(--deep); letter-spacing:.07em; margin:12px 0 20px; }
+    .specs { display: grid; grid-template-columns:1fr 1fr; gap:13px 18px; }
+    .spec { border-bottom: 1px solid var(--line); padding:6px 0; }
+    .spec dt { font-size: 10px; font-weight:bold; letter-spacing:.09em; color:var(--muted); }
+    .spec dd { margin: 5px 0 0; font-size:15px; font-weight:600; }
+    .interview { padding: 36px 40px; }
+    .interview h3 { font-size: 29px; letter-spacing:-.04em; }
+    .qa { padding: 20px 0; border-bottom:1px solid var(--line); }
+    .qa .q { font-size: .9375rem; color:var(--deep); font-weight:700; display:flex; gap:9px; }
+    .qa .q span { color: var(--muted); }
+    .qa .a { margin: 9px 0 0 25px; font-size:1rem; line-height:1.85; word-break:keep-all; overflow-wrap:anywhere; }
+    .detail-nav { display: flex; justify-content:space-between; padding:18px 30px; background:var(--pale-sky); gap:12px; }
+    .detail-nav button { min-height: 44px; background:none; border:0; font-size:12px; font-weight:800; color:var(--deep); letter-spacing:.05em; padding:8px; }
+    .no-scroll { overflow: hidden; }
+    .menu[aria-expanded="true"] .bars { display: none; }
+    .menu[aria-expanded="false"] .cross { display: none; }
+    @media(max-width:950px) {
+      .wrap { width: calc(100% - 48px); }
+      .nav { gap: 15px; }
+      .nav a { font-size: .75rem; }
+      .hero-grid { min-height: 360px; }
+      .hero-photo { min-height: 360px; }
+      .section { padding: 64px 0; }
+      .members { gap: 13px; }
+    }
+    @media(max-width:700px) {
+      html { scroll-padding-top: 68px; }
+      .header { height: 62px; }
+      .wrap { width: calc(100% - 36px); }
+      .brand img { width: 108px; }
+      .menu { display: grid; }
+      .nav { display: none; position:absolute; left:0; right:0; top:61px; background:#fff; padding:18px 25px 24px; box-shadow:0 15px 25px #253e4d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; }
+      .nav.open { display: flex; }
+      .nav a { font-size: 16px; padding:13px 0; border-bottom:1px solid var(--line); }
+      .hero { padding-top: 23px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 30px 24px 28px; }
+      .hero-copy h1 { font-size: clamp(2.5rem,11vw,4.5rem); margin:18px 0 13px; }
+      .action { margin-top: 19px; padding:10px 14px; }
+      .hero-photo { min-height: 0; aspect-ratio:16/10; }
+      .photo-caption { bottom: 20px; left:20px; font-size:8px; }
+      .hero-photo::after { inset: 11px; }
+      .hero-top .micro,.hero-foot .micro { font-size: .6875rem; letter-spacing:.09em; }
+      .hero-foot .index { font-size: 9px; }
+      .hero-foot .index i { width: 20px; }
+      .section { padding: 52px 0; }
+      .section-head { margin-bottom: 22px; align-items:flex-start; flex-direction:column; gap:9px; }
+      .section-head p { text-align: left; }
+      .members { grid-template-columns: repeat(2,minmax(0,1fr)); gap:21px 12px; }
+      .member-title .stage-name { font-size: 1.4375rem; }
+      .member-meta { padding-top: 10px; }
+      .member-meta .member-name { margin-top: 4px; }
+      .you { padding: 17px 16px; gap:10px; align-items:flex-start; flex-direction:column; }
+      .you strong { font-size: 22px; }
+      .album-grid { grid-template-columns: 1fr; gap:24px; }
+      .album-info h3 { font-size: clamp(2.25rem,11vw,2.6875rem); }
+      .schedule-row { grid-template-columns: 56px 1fr; gap:12px; padding:18px 2px; }
+      .schedule-row .date { font-size: 28px; }
+      .schedule-row .event { font-size: .9375rem; }
+      .schedule-row .status { grid-column: 2; }
+      .footer-main { align-items: flex-start; }
+      .footer img { width: 105px; }
+      summary { gap: 10px; padding:16px 2px; }
+      summary strong { font-size: .9375rem; }
+      .dialog { width: calc(100% - 18px); max-height:94vh; max-height:94dvh; }
+      .detail-top { grid-template-columns: 1fr; gap:20px; padding:18px; }
+      .detail-top .photo { aspect-ratio: 4/5; max-height:470px; }
+      .detail-info h2 { font-size: 50px; }
+      .interview { padding: 25px 20px; }
+      .qa .a { margin-left: 0; }
+      .detail-nav { padding: 12px 18px; }
+      .dialog-header { padding: 12px 18px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      * { scroll-behavior: auto!important; transition:none!important; }
+    }
+    .jellyfish { --symbol-mask: url("./assets/symbols/you.png"); width:26px; height:26px; flex:none; background:currentColor; -webkit-mask:var(--symbol-mask) center/contain no-repeat; mask:var(--symbol-mask) center/contain no-repeat; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap head">
+      <a href="#home" class="brand" aria-label="A-ONE 홈"><img src="./assets/brand/a-one-logo.png" alt="A-ONE"></a><button type="button" class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <nav class="nav" id="navigation" aria-label="주 메뉴">
+        <a href="#home" aria-current="location">HOME</a><a href="#profile">PROFILE</a><a href="#discography">DISCOGRAPHY</a><a href="#schedule">SCHEDULE</a><a href="#media">MEDIA</a><a href="#notice">NOTICE</a>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="micro">A-ONE OFFICIAL WEBSITE</span><span class="micro">DEBUT MINI ALBUM</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">1ST DEBUT PROJECT</span><h1>OUR FIRST <span>STEP.</span></h1><p>다섯 개의 목소리, 하나의 시작.<br>우리의 첫 번째 신호, BLUE SIGNAL.</p><a class="action" href="#discography">DISCOVER THE ALBUM <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-photo photo" id="group-photo">
+            <div class="empty" aria-hidden="true">
+              <small>GROUP CONCEPT PHOTO</small>
+            </div>
+            <span class="photo-caption">A-ONE / DEBUT CONCEPT</span>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span class="micro">BLUE SIGNAL — 靑春過速</span><span class="index"><i></i> DEBUT ERA / 01</span>
+        </div>
+      </div>
+    </section>
+    <section id="profile" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">01 / MEET A-ONE</span><h2>PROFILE</h2>
+          </div>
+          <p>서로 다른 다섯 개의 발걸음, 하나의 방향.<br>멤버를 선택해 프로필과 인터뷰를 확인하세요.</p>
+        </div>
+        <div id="members" class="members">
+        </div>
+        <noscript><p>멤버 프로필과 인터뷰를 열려면 JavaScript를 켜 주세요.</p></noscript>
+        <div class="you">
+          <strong>AND YOU. <span class="jellyfish" aria-hidden="true"></span></strong><p>A-ONE의 다섯 번째 멤버.</p><span class="micro">05 / 05</span>
+        </div>
+      </div>
+    </section>
+    <section id="discography" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">02 / OUR MUSIC</span><h2>DISCOGRAPHY</h2>
+          </div>
+          <p>A-ONE이 세상에 보내는 첫 번째 신호.</p>
+        </div>
+        <div class="album-grid">
+          <img class="cover" width="1254" height="1254" decoding="async" loading="lazy" src="./assets/albums/blue-signal.webp" alt="A-ONE BLUE SIGNAL 데뷔 미니앨범 재킷">
+          <div class="album-info">
+            <span class="eyebrow">DEBUT MINI ALBUM</span><h3>BLUE SIGNAL</h3><p class="desc">미완성이기에 더욱 눈부신 청춘.<br>서로 다른 다섯 개의 발걸음이 하나의 방향을 향해 달려가기 시작한다. 청량한 밴드 사운드와 질주하는 멜로디로 전하는 A-ONE의 첫 이야기.</p>
+            <ol class="track-list" role="list" aria-label="BLUE SIGNAL 트랙 목록">
+              <li class="track"><span class="track-number">01</span><span class="track-name">First Breath</span></li>
+              <li class="track is-title"><span class="track-number">02</span><span class="track-name">청춘과속 (靑春過速)</span><span class="track-tag">TITLE</span></li>
+              <li class="track"><span class="track-number">03</span><span class="track-name">SODA!</span></li>
+              <li class="track"><span class="track-number">04</span><span class="track-name">우리의 계절</span></li>
+              <li class="track"><span class="track-number">05</span><span class="track-name">Offline</span></li>
+            </ol>
+            <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p><p class="audio-note" id="audio-note">음원은 현재 홈페이지에 제공되지 않습니다.</p><audio id="album-audio" controls hidden preload="none" class="album-audio" aria-label="청춘과속 음원"></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="schedule" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">03 / UPCOMING</span><h2>SCHEDULE</h2>
+          </div>
+          <p>2027년 3월</p>
+        </div>
+        <div class="schedule-list">
+          <div class="schedule-row">
+            <time class="date" datetime="2027-03-15"><small>MAR</small>15</time>
+            <div>
+              <div class="type">DEBUT SHOWCASE</div>
+              <div class="event">데뷔 쇼케이스</div>
+            </div>
+            <div class="status">예정</div>
+          </div>
+          <div class="schedule-row">
+            <time class="date" datetime="2027-03-20"><small>MAR</small>20</time>
+            <div>
+              <div class="type">FESTIVAL</div>
+              <div class="event">제32회 딸기 사랑 한마음 축제</div>
+            </div>
+            <div class="status">예정</div>
+          </div>
+          <div class="schedule-row">
+            <time class="date" datetime="2027-03-22"><small>MAR</small>22</time>
+            <div>
+              <div class="type">CONTENTS</div>
+              <div class="event">A-ONE 자체 콘텐츠 촬영</div>
+            </div>
+            <div class="status">예정</div>
+          </div>
+        </div>
+        <p class="schedule-note">※ 창작 세계관의 임시 일정입니다. 실제 행사 정보가 아닙니다.</p>
+      </div>
+    </section>
+    <section id="media" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">04 / A-ONE CONTENTS</span><h2>MEDIA</h2>
+          </div>
+          <p>무대 밖, 에이원의 또 다른 모습.</p>
+        </div>
+        <article class="media-card">
+          <div class="media-art">
+            <span class="sub">A-ONE ORIGINAL CONTENTS / EP.01</span><h3>아무튼, 휴가.</h3><span class="micro">COMING SOON</span>
+          </div>
+          <h4>[A-ONE LOG] 저희가 직접 밥을 해 먹으라고요?</h4><p>자체 콘텐츠 · 공개 예정</p>
+        </article>
+      </div>
+    </section>
+    <section id="notice" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">05 / FROM DAEHEUNG</span><h2>NOTICE</h2>
+          </div>
+          <p>대흥기획에서 전하는 공식 소식.</p>
+        </div>
+        <div class="notice-list">
+          <details>
+            <summary>
+              <span class="tag">공지</span><strong>A-ONE 공식 홈페이지 오픈 안내</strong><span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="notice-body">
+              <p>안녕하세요. 대흥기획입니다.</p><p>A-ONE의 공식 홈페이지가 오픈되었습니다. 앞으로 아티스트의 소식과 스케줄, 콘텐츠를 이곳에서 안내드리겠습니다. 많은 관심과 응원 부탁드립니다. 감사합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="tag">안내</span><strong>행사장 내 농산물 구매 관련 안내</strong><span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="notice-body">
+              <p>안녕하세요. 대흥기획입니다.</p><p>A-ONE의 공연을 관람하시기 위해 행사장 내 특산물을 별도로 구매하실 필요는 없습니다. 다만 지역 상생을 위한 특산물 구매는 자유롭게 이용해 주시기 바랍니다. 감사합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="tag">정정</span><strong>A-ONE 트로트 그룹 데뷔설 관련</strong><span class="plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="notice-body">
+              <p>안녕하세요. 대흥기획입니다.</p><p>A-ONE은 5인조 남성 아이돌 그룹으로 데뷔할 예정이며, 당사는 A-ONE의 장르 변경을 검토한 바 없습니다. 지역 행사 출연과 관련한 팬 여러분의 오해가 없으시길 바랍니다. 감사합니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <img src="./assets/brand/a-one-logo.png" loading="lazy" alt="A-ONE"><p>DAEHEUNG ENTERTAINMENT<br>© A-ONE. ALL RIGHTS RESERVED.</p>
+        </div>
+        <a href="#home">BACK TO TOP ↑</a>
+      </div>
+      <div class="note">
+        본 홈페이지는 AI 캐릭터 챗봇 「개복치 아이돌로 살아남기!」의 가상 아이돌 세계관을 소개하는 창작 프로젝트입니다. 실존 인물·기업·행사와 관련이 없습니다.<br><a id="play-link" hidden target="_blank" rel="noopener" href="#">개복치 아이돌로 살아남기! 플레이 ↗</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog" id="profile-dialog" aria-labelledby="detail-name">
+    <div class="dialog-header">
+      <span class="micro">A-ONE / MEMBER PROFILE</span><button type="button" class="close" aria-label="프로필 닫기">×</button>
+    </div>
+    <div id="detail">
+    </div>
+  </dialog>
+  <script>
+    // 공개할 사진과 음원은 index.html 기준의 상대 경로로 입력하세요.
+    // 챗봇 링크는 공개 URL이 생기면 입력하세요.
+    const GROUP_PHOTO = '';
+    // Use a separate file under ./assets/audio/ when the track is available.
+    const TITLE_AUDIO = '';
+    const PLAY_URL = '';
+
+    const commonQuestions = [
+      '나를 세 단어로 표현한다면?',
+      '팬들이 꼭 알아줬으면 하는 나의 매력 포인트는?',
+      '스케줄이 없는 날에는 주로 무엇을 하나요?',
+      '멤버들에게 가장 자주 듣는 말은?',
+      '앞으로 만나게 될 팬들에게 한마디!'
+    ];
+    const members = [
+      {
+        stage: 'MUON',
+        name: '무온',
+        real: '차무경',
+        symbol: './assets/symbols/muon.png',
+        role: 'LEADER / MAIN DANCER',
+        position: '리더 · 메인댄서',
+        safetyAge: 20,
+        unsafetyAge: 23,
+        birthday: '01.19',
+        height: '183cm',
+        blood: 'A',
+        mbti: 'ISTJ',
+        photos: [
+          { src: "./assets/photos/muon/01.webp", thumbnail: "./assets/photos/muon/card.webp", alt: "턱을 괴고 바라보는 무온" },
+          { src: "./assets/photos/muon/02.webp", alt: "무대에서 마이크를 든 무온" },
+          { src: "./assets/photos/muon/03.webp", alt: "정면을 보며 미소 짓는 무온" },
+          { src: "./assets/photos/muon/04.webp", alt: "웃는 무온" },
+          { src: "./assets/photos/muon/05.webp", alt: "헤드폰을 쓰고 라디오에서 이야기하는 무온" },
+        ],
+        cardPhotoPosition: "67% center",
+        extra: ['7년간의 연습생 생활에도 포기하지 않았던 이유는?', '자신 있는 것과 유독 자신 없는 것을 하나씩 꼽는다면?'],
+        answers: [
+          `리더, 연습실, 그리고 다이어리입니다. A-ONE의 중심을 잡고 매일 계획을 세워 연습실에서 결과를 만들어내는 게 제 역할이니까요.`,
+          `무대 위에서의 춤선과 표정 연기를 가장 먼저 봐주셨으면 좋겠습니다. 가만히 있으면 차가워 보인다는 말을 자주 듣지만, 알고 보면 멤버들 잘 챙기는 든든한 성격입니다.`,
+          `밀린 개인 연습을 하거나 숙소 청소와 생필품 재고 정리를 합니다. 체력이 떨어지면 안 돼서 헬스장에 가거나 멤버들 컨디션 관리용 영양제를 찾아보기도 합니다.`,
+          `"형, 잔소리 좀 그만해" 아니면 "형, 이거 어디 있어?" 둘 중 하나입니다.`,
+          `오래 기다리게 한 만큼 실망시키지 않는 완벽한 무대로 보답하겠습니다. A-ONE이 성장하는 모든 순간을 함께해 주세요.`,
+          `무대 위에 서는 것 말고는 다른 길을 생각해 본 적이 단 한 번도 없었습니다. 지금까지 버틴 시간과 노력이 헛되지 않았다는 걸 결과로 증명하고 싶었습니다.`,
+          `안무 창작과 스케줄 관리는 누구보다 자신 있습니다. 반면에 새로 나온 전자기기나 복잡한 어플 다루는 건 설명서를 읽어도 자주 고장 내서 유한테 맡기는 편입니다.`
+        ]
+      },
+      {
+        stage: 'IRU',
+        name: '이루',
+        real: '한이루',
+        symbol: './assets/symbols/iru.png',
+        role: 'MAIN VOCAL',
+        position: '메인보컬',
+        safetyAge: 19,
+        unsafetyAge: 22,
+        birthday: '05.16',
+        height: '181cm',
+        blood: 'AB',
+        mbti: 'ENFJ',
+        photos: [
+          { src: "./assets/photos/iru/01.webp", thumbnail: "./assets/photos/iru/card.webp", alt: "고개를 살짝 기울여 미소 짓는 이루" },
+          { src: "./assets/photos/iru/02.webp", alt: "무대에서 마이크를 들고 노래하는 이루" },
+          { src: "./assets/photos/iru/03.webp", alt: "눈을 감고 옅게 미소 짓는 이루" },
+          { src: "./assets/photos/iru/04.webp", alt: "눈을 감고 활짝 웃는 이루" },
+          { src: "./assets/photos/iru/05.webp", alt: "헤드폰을 쓰고 라디오에서 이야기하는 이루" },
+        ],
+        cardPhotoPosition: "47% center",
+        extra: ['숙소 생활을 시작하고 가장 놀랐던 점은?', '팬들을 집에 초대한다면 어떤 음식으로 대접하고 싶은지?'],
+        answers: [
+          `메인보컬, 우아함, 그리고 마스터셰프요. 언제 어디서나 아름다운 목소리와 품위를 잃지 않으려 노력하고, 요즘은 멤버들을 위해 창의적인 요리 연구에도 매진하고 있거든요.`,
+          `어떤 격렬한 안무에도 흔들리지 않는 달콤한 라이브 실력과 왼쪽 눈 아래에 있는 눈물점이요. 한 번 눈이 마주치면 쉽게 시선을 떼기 어려우실 거예요.`,
+          `향 좋은 홍차를 우려 마시며 피아노를 치거나, 새로 산 조리도구로 플레이팅이 예쁜 신메뉴를 개발해요.`,
+          `"이루야, 제발 주방에서 나와"라는 말을 유독 자주 듣네요. 다들 제 예술적인 요리 세계를 이해하기엔 아직 미각이 보수적인 것 같아 조금 안타까워요.`,
+          `저희를 찾아와 주셔서 진심으로 기뻐요. 여러분의 일상이 한 편의 아름다운 영화가 될 수 있도록, 제가 늘 곁에서 가장 감미로운 OST를 불러드릴게요.`,
+          `현관에 신발이 그렇게 많이 쌓일 수 있다는 점과 베란다에 사과 박스가 끝도 없이 들어온다는 점이요. 아, 그리고 빨래가 저절로 개어져서 옷장에 들어가는 게 아니라는 사실도 꽤 신선한 충격이었어요.`,
+          `소다블루 빛깔의 천연 색소를 넣은 크림 파스타와 식용 꽃을 올린 수플레 팬케이크를 직접 만들어 드리고 싶어요. 시각적인 아름다움은 제가 완벽하게 보장할 수 있답니다.`
+        ]
+      },
+      {
+        stage: 'HIGH',
+        name: '하이',
+        real: '연재오',
+        symbol: './assets/symbols/high.png',
+        role: 'MAIN RAPPER',
+        position: '메인래퍼',
+        safetyAge: 17,
+        unsafetyAge: 20,
+        birthday: '08.08',
+        height: '180cm',
+        blood: 'B',
+        mbti: 'ESTP',
+        photos: [
+          { src: "./assets/photos/high/01.webp", thumbnail: "./assets/photos/high/card.webp", alt: "정면을 바라보는 하이" },
+          { src: "./assets/photos/high/02.webp", alt: "무대에서 마이크를 든 하이" },
+          { src: "./assets/photos/high/03.webp", alt: "환하게 웃는 하이" },
+          { src: "./assets/photos/high/04.webp", alt: "손을 입가에 대고 바라보는 하이" },
+          { src: "./assets/photos/high/05.webp", alt: "헤드폰을 쓰고 라디오에서 이야기하는 하이" },
+        ],
+        cardPhotoPosition: "46% center",
+        extra: ['얼마나 유명해져야 성공했다고 느낄 것 같나요?', '아직 에이원을 모르는 사람에게 입덕 영업을 한다면?'],
+        answers: [
+          `트렌드, 알고리즘, 그리고 확신의 입덕요정! 한번 보면 절대 그냥 못 지나치는 화려한 비주얼과 센스를 전부 갖췄다는 뜻이지.`,
+          `무대 위에서 터지는 딕션 좋은 랩이랑 웃을 때 쏙 들어가는 보조개! 평소에 사복 입는 센스나 셀카 실력도 아이돌 원탑이라고 자부하니까 기대해도 좋아.`,
+          `요즘 유행하는 숏폼 챌린지 찍거나 쇼핑하러 핫플 돌아다녀. 가끔 숙소에서 멤버들 불러서 내 스타일대로 옷 입혀놓고 인생샷 찍어주는 것도 엄청 좋아해.`,
+          `"야, 거기 길 아니야"랑 "너 또 이상한 거 찍지 마" 이거 두 개! 아니, 난 그냥 감각적으로 새로운 루트를 개척하고 팬들이 좋아할 만한 떡밥을 찍는 건데 형들이 너무 엄격하다니까?`,
+          `지금 A-ONE 입덕하면 완전 초기 주주 되는 거 알지? 절대 후회 안 하게 매일매일 재밌는 거 많이 보여줄 테니까 내 손 꽉 잡고 따라와!`,
+          `솔직히 길거리 걸어 다닐 때 우리 노래 안 나오는 곳이 없고, SNS 열면 내 얼굴이 알고리즘 다 점령할 정도는 돼야지! 음악방송 1위는 기본이고 해외 스타디움 투어까지 꽉 채우면 그때 진짜 성공했다고 느낄 것 같아.`,
+          `비주얼, 실력, 케미까지 다 되는 오각형 그룹인데 심지어 지금 입덕하면 고인물 텃세 없이 첫 줄 직관 가능! 일단 우리 숏폼 영상 딱 세 개만 보고 와 봐, 정신 차리면 팬클럽 가입하고 있을걸?`
+        ]
+      },
+      {
+        stage: 'YU',
+        name: '유',
+        real: '남유록',
+        symbol: './assets/symbols/yu.png',
+        role: 'LEAD VOCAL / PRODUCER',
+        position: '리드보컬 · 메인프로듀서',
+        safetyAge: 20,
+        unsafetyAge: 23,
+        birthday: '11.17',
+        height: '179cm',
+        blood: 'O',
+        mbti: 'INTP',
+        photos: [
+          { src: "./assets/photos/yu/01.webp", thumbnail: "./assets/photos/yu/card.webp", alt: "헤드폰을 목에 걸고 정면을 바라보는 유" },
+          { src: "./assets/photos/yu/02.webp", alt: "무대에서 마이크를 들고 노래하는 유" },
+          { src: "./assets/photos/yu/03.webp", alt: "손을 입가에 대고 옅게 웃는 유" },
+          { src: "./assets/photos/yu/04.webp", alt: "불만스러운 표정으로 내려다보는 유" },
+          { src: "./assets/photos/yu/05.webp", alt: "헤드폰을 쓰고 라디오 마이크 앞에서 대본을 읽는 유" },
+        ],
+        extra: ['본인이 만든 음악을 통해 사람들에게 전하고 싶은 감정은?', '인터넷이 없는 곳에서 일주일간 휴가를 보내게 된다면?'],
+        answers: [
+          `작곡, 방콕, 수면. 작업실에서 곡 쓰거나 숙소 침대에 누워 있는 시간 말고는 에너지를 잘 안 쓰는 편이라서요.`,
+          `제가 직접 만든 A-ONE의 노래들과 무대 위에서의 보컬 음색이요. 굳이 하나 더 꼽자면 남들한테 크게 관심 없는 듯해도 멤버들 특징은 다 파악하고 있다는 점 정도겠네요.`,
+          `작업실 문 잠그고 밀린 게임 일일 퀘스트를 깨거나 새로 나온 애니메이션을 몰아봅니다. 귀찮게 부르는 사람만 없으면 하루 종일 방 밖으로 한 발자국도 안 나가요.`,
+          `"유록아, 밥은 먹고 살아라" 아니면 "기계 좀 고쳐줘"입니다. 특히 무온이 형이 만진 전자기기는 왜 매번 초기화를 해야만 살아나는지 아직도 미스터리예요.`,
+          `저희 음악을 들어주시는 분들께는 항상 감사하고 있습니다. 귀가 심심하지 않게 좋은 곡 많이 뽑아낼 테니 편하게 즐겨주세요.`,
+          `답답한 현실을 잠깐이라도 잊게 만드는 청량함과 질주감이요. 애니메이션 오프닝처럼 듣는 순간 심장이 뛰고 어딘가로 달려 나가고 싶어지는 에너지를 주고 싶습니다.`,
+          `그건 휴가가 아니라 조난이나 유배라고 부르는 게 맞지 않나요. AI한테 물어보니까 디지털 디톡스에 좋다는데, 전 그냥 오프라인 저장해 둔 리듬 게임이랑 싱글 콘솔 게임기 챙겨가서 방 안에서 버틸래요.`
+        ]
+      }
+    ];
+
+    const formatNumber = index => String(index + 1).padStart(2, '0');
+    const memberPosition = index => `${formatNumber(index)} / ${formatNumber(members.length)}`;
+    const wrapIndex = index => (index + members.length) % members.length;
+
+    const memberList = document.getElementById('members');
+    const dialog = document.getElementById('profile-dialog');
+    const detail = document.getElementById('detail');
+    const closeButton = dialog.querySelector('.close');
+    const menu = document.querySelector('.menu');
+    const nav = document.getElementById('navigation');
+    const navLinks = [...nav.querySelectorAll('a')];
+    const sections = navLinks.map(link => document.getElementById(link.hash.slice(1)));
+
+    let currentMember = 0;
+    let activeCard;
+
+    function loadPhoto(container, source, description, loading = 'eager') {
+      if (!source) return;
+
+      // Keep the placeholder visible while a nearby card image loads.
+      const image = new Image();
+      image.alt = description;
+      image.loading = loading;
+      image.decoding = 'async';
+      image.addEventListener('load', () => {
+        container.classList.add('has-image');
+      }, { once: true });
+      container.prepend(image);
+      image.src = source;
+    }
+
+    function photoPlaceholder(memberIndex) {
+      return `
+        <span class="empty" aria-hidden="true"><small>CONCEPT PHOTO</small></span>
+        <span class="number" aria-hidden="true">${memberPosition(memberIndex)}</span>
+      `;
+    }
+
+    function renderMemberCards() {
+      memberList.innerHTML = members.map((member, index) => `
+        <button type="button" class="member" data-index="${index}"
+          aria-haspopup="dialog" aria-controls="profile-dialog"
+          aria-label="${member.name} 프로필 및 인터뷰 보기">
+          <span class="photo">${photoPlaceholder(index)}</span>
+          <span class="member-meta">
+            <span class="member-title">
+              <span class="stage-name">${member.stage}</span>
+              <img class="member-symbol" src="${member.symbol}" width="27" height="27" loading="lazy" alt="">
+            </span>
+            <span class="member-name">${member.name} · ${member.real}</span>
+            <span class="role">${member.role}</span>
+          </span>
+        </button>
+      `).join('');
+
+      memberList.querySelectorAll('.photo').forEach((photo, index) => {
+        const member = members[index];
+        const cover = member.photos[0];
+        if (!cover) return;
+        if (member.cardPhotoPosition) {
+          photo.style.setProperty('--card-photo-position', member.cardPhotoPosition);
+        }
+        loadPhoto(photo, cover.thumbnail ?? cover.src, cover.alt, 'lazy');
+      });
+    }
+
+    function profilePhoto(member) {
+      const cover = member.photos[0];
+      if (!cover) return `<div class="photo">${photoPlaceholder(currentMember)}</div>`;
+
+      return `
+        <div class="detail-gallery">
+          <img src="${cover.src}" alt="${cover.alt}" width="1216" height="832" decoding="async">
+          ${member.photos.length > 1 ? `
+            <div class="photo-controls" role="group" aria-label="${member.name} 사진 넘기기">
+              <button type="button" data-photo-step="-1" aria-label="이전 사진">←</button>
+              <span class="micro" aria-live="polite">01 / ${formatNumber(member.photos.length - 1)}</span>
+              <button type="button" data-photo-step="1" aria-label="다음 사진">→</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function setupPhotoControls(photos) {
+      const controls = detail.querySelector('.photo-controls');
+      if (!controls) return;
+
+      const image = detail.querySelector('.detail-gallery img');
+      let photoIndex = 0;
+      controls.addEventListener('click', event => {
+        const button = event.target.closest('[data-photo-step]');
+        if (!button) return;
+
+        photoIndex = (photoIndex + Number(button.dataset.photoStep) + photos.length) % photos.length;
+        const photo = photos[photoIndex];
+        image.alt = photo.alt;
+        image.src = photo.src;
+        controls.querySelector('.micro').textContent = `${formatNumber(photoIndex)} / ${formatNumber(photos.length - 1)}`;
+      });
+    }
+
+    function showProfile(index, card) {
+      currentMember = wrapIndex(index);
+      const member = members[currentMember];
+      const previous = members[wrapIndex(currentMember - 1)];
+      const next = members[wrapIndex(currentMember + 1)];
+      const specs = [
+        ['BIRTHDAY', member.birthday],
+        ['AGE · SAFETY / UNSAFETY', `${member.safetyAge}세 / ${member.unsafetyAge}세`],
+        ['HEIGHT', member.height],
+        ['BLOOD TYPE', member.blood],
+        ['MBTI', member.mbti],
+        ['POSITION', member.position],
+      ];
+      const questions = [...commonQuestions, ...member.extra];
+
+      detail.innerHTML = `
+        <div class="detail-top">
+          ${profilePhoto(member)}
+          <div class="detail-info">
+            <span class="sub">MEMBER ${memberPosition(currentMember)}</span>
+            <h2 id="detail-name" tabindex="-1">
+              ${member.stage} <img class="member-symbol" src="${member.symbol}" width="27" height="27" alt="">
+            </h2>
+            <p class="korean">${member.name} · ${member.real}</p>
+            <p class="profile-role">${member.role}</p>
+            <dl class="specs">
+              ${specs.map(([label, value]) => `<div class="spec"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+            </dl>
+          </div>
+        </div>
+        <div class="interview">
+          <span class="sub">A-ONE DEBUT INTERVIEW</span>
+          <h3>GET TO KNOW ME</h3>
+          ${questions.map((question, index) => `
+            <div class="qa">
+              <p class="q"><span>${formatNumber(index)}.</span>${question}</p>
+              <p class="a">${member.answers[index]}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="detail-nav">
+          <button type="button" data-step="-1" aria-label="이전 멤버 ${previous.name}">← ${previous.stage}</button>
+          <button type="button" data-step="1" aria-label="다음 멤버 ${next.name}">${next.stage} →</button>
+        </div>
+      `;
+      setupPhotoControls(member.photos);
+
+      if (!dialog.open) {
+        activeCard = card;
+        dialog.showModal();
+        document.body.classList.add('no-scroll');
+        closeButton.focus({ preventScroll: true });
+      } else {
+        detail.querySelector('#detail-name').focus({ preventScroll: true });
+      }
+      dialog.scrollTop = 0;
+    }
+
+    memberList.addEventListener('click', event => {
+      const card = event.target.closest('.member');
+      if (card) showProfile(Number(card.dataset.index), card);
+    });
+
+    dialog.addEventListener('click', event => {
+      const step = event.target.closest('[data-step]');
+      if (step) showProfile(currentMember + Number(step.dataset.step));
+      if (event.target === dialog || event.target.closest('.close')) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('no-scroll');
+      activeCard?.focus({ preventScroll: true });
+    });
+
+    function setMenuOpen(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      nav.classList.toggle('open', open);
+    }
+    const menuIsOpen = () => menu.getAttribute('aria-expanded') === 'true';
+
+    menu.addEventListener('click', () => setMenuOpen(!menuIsOpen()));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('click', event => {
+      if (menuIsOpen() && !event.target.closest('.header')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuIsOpen()) {
+        setMenuOpen(false);
+        menu.focus();
+      }
+    });
+    matchMedia('(max-width: 700px)').addEventListener('change', () => setMenuOpen(false));
+
+    function highlightCurrentSection() {
+      const activeLine = document.querySelector('.header').offsetHeight + 30;
+      const bottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let currentLink = navLinks[0];
+      for (const [index, section] of sections.entries()) {
+        if (section.getBoundingClientRect().top <= activeLine) currentLink = navLinks[index];
+      }
+      if (bottom) currentLink = navLinks[navLinks.length - 1];
+
+      for (const link of navLinks) {
+        if (link === currentLink) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function setupOptionalContent() {
+      loadPhoto(document.getElementById('group-photo'), GROUP_PHOTO, 'A-ONE 단체 콘셉트 포토');
+
+      if (PLAY_URL) {
+        const link = document.getElementById('play-link');
+        link.href = PLAY_URL;
+        link.hidden = false;
+      }
+
+      if (TITLE_AUDIO) {
+        const player = document.getElementById('album-audio');
+        const note = document.getElementById('audio-note');
+        player.addEventListener('error', () => {
+          player.hidden = true;
+          note.hidden = false;
+        });
+        player.src = TITLE_AUDIO;
+        player.hidden = false;
+        note.hidden = true;
+      }
+    }
+
+    renderMemberCards();
+    setupOptionalContent();
+    highlightCurrentSection();
+    window.addEventListener('scroll', highlightCurrentSection, { passive: true });
+    window.addEventListener('resize', highlightCurrentSection);
+  </script>
+</body>
+</html>
