@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F2F8FF">
   <meta name="description" content="A-ONE 공식 홈페이지 — 다섯 개의 목소리, 하나의 시작.">
   <title>A-ONE | OFFICIAL WEBSITE</title>
-  <link rel="icon" href="./assets/brand/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/brand/ao-ne-favicon.png">
   <style>
     :root {
       --soda-blue: #76C7F4;
@@ -39,32 +39,40 @@
     .nav a:hover,.nav a[aria-current=location] { color: var(--deep); }
     .menu { display: none; place-items:center; min-width:44px; min-height:44px; border:0; background:none; padding:8px; }
     .menu svg { width: 24px; display:block; }
+    .head-actions { display:flex; flex:none; align-items:center; gap:8px; }
+    .bgm-control { position:relative; }
+    .bgm-button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:6px; padding:0 11px; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); font-size:.75rem; font-weight:800; letter-spacing:.06em; white-space:nowrap; }
+    .bgm-button:hover,.bgm-button[aria-pressed="true"] { background:var(--blue-wash); border-color:var(--deep); }
+    .bgm-icon { width:12px; height:12px; display:grid; place-items:center; }
+    .bgm-play { width:0; height:0; border-block:5px solid transparent; border-left:8px solid currentColor; }
+    .bgm-pause { width:9px; height:10px; border-inline:3px solid currentColor; }
+    .bgm-button[aria-pressed="true"] .bgm-play,.bgm-button[aria-pressed="false"] .bgm-pause { display:none; }
+    .bgm-status { position:absolute; top:calc(100% + 8px); right:0; width:max-content; max-width:210px; padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); font-size:.8125rem; box-shadow:0 4px 16px #202c3c14; }
+    .bgm-status:empty { padding:0; border:0; box-shadow:none; }
     .hero { background: var(--pale-sky); position:relative; overflow:hidden; padding:34px 0 26px; }
     .hero-top,.section-head,.hero-foot { display: flex; align-items:center; justify-content:space-between; gap:16px; }
     .micro { font-size: .75rem; letter-spacing:.16em; font-weight:700; color:var(--muted); }
     .hero-top { margin-bottom: 14px; }
-    .hero-grid { display: grid; grid-template-columns:.8fr 1.2fr; min-height:450px; gap:0; border:1px solid var(--line); background:var(--blue-wash); overflow:hidden; }
-    .hero-copy { padding: clamp(24px,4vw,64px); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; }
+    .hero-grid { display: grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); border:1px solid var(--line); background:var(--blue-wash); overflow:hidden; }
+    .hero-copy { padding: clamp(20px,2vw,32px) clamp(20px,2.5vw,40px); display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; }
     .hero-copy::before { content: ""; position:absolute; inset:0; z-index:-1; background:linear-gradient(140deg,var(--pale-sky) 12%,var(--blue-wash) 100%); }
-    .hero-copy h1 { font-size: clamp(46px,6.2vw,93px); line-height:.95; font-weight:900; letter-spacing:-.075em; margin:26px 0 20px; }
+    .hero-copy h1 { font-size: clamp(46px,5.9vw,84px); line-height:.95; font-weight:900; letter-spacing:-.075em; margin:18px 0 14px; }
     .hero-copy h1 span { display: block; color:var(--deep); }
     .hero-copy p { font-size: 1rem; color:var(--muted); line-height:1.8; }
     .eyebrow { display: flex; align-items:center; gap:9px; letter-spacing:.15em; color:var(--deep); font-size:11px; font-weight:800; }
     .eyebrow::before { content: ""; width:23px; height:2px; background:var(--soda-blue); }
-    .action { display: inline-flex; align-items:center; justify-content:space-between; gap:24px; border:1px solid var(--deep); padding:12px 17px; font-size:11px; font-weight:800; letter-spacing:.09em; width:fit-content; margin-top:28px; background:transparent; transition:background .2s,color .2s; }
+    .action { display: inline-flex; align-items:center; justify-content:space-between; gap:24px; border:1px solid var(--deep); padding:12px 17px; font-size:11px; font-weight:800; letter-spacing:.09em; width:fit-content; margin-top:18px; background:transparent; transition:background .2s,color .2s; }
     .action:hover { background: var(--ink); color:white; }
     .arrow { font-size: 17px; font-weight:400; line-height:1; }
-    .hero-photo { min-height: 450px; position:relative; overflow:hidden; }
+    .hero-photo { align-self:center; min-width:0; }
+    .hero-photo img { width:100%; height:auto; }
     .photo { position: relative; overflow:hidden; background:linear-gradient(145deg,var(--pale-sky),var(--photo-blue)); isolation:isolate; }
     .photo img { position: absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; }
     .photo:not(.has-image) img { opacity: 0; }
     .photo.has-image .empty { visibility: hidden; }
-    .hero-photo.photo { background: linear-gradient(145deg, var(--blue-wash), var(--photo-blue)); }
     .photo .empty { position: absolute; inset:0; display:grid; place-content:center; gap:8px; text-align:center; color:var(--muted); }
     .photo .empty svg { width: 27px; height:27px; margin:auto; stroke-width:1.1; }
     .photo .empty small { font-size: 10px; letter-spacing:.15em; font-weight:700; }
-    .hero-photo::after { content: ""; position:absolute; inset:17px; border:1px solid #ffffff70; pointer-events:none; z-index:3; }
-    .photo-caption { position: absolute; bottom:25px; left:25px; z-index:4; font-size:10px; color:var(--muted); letter-spacing:.15em; font-weight:700; pointer-events:none; }
     .hero-foot { padding-top: 19px; }
     .hero-foot .index { display: flex; align-items:center; gap:10px; font-size:10px; color:var(--muted); }
     .hero-foot .index i { width: 40px; height:2px; background:var(--soda-blue); }
@@ -78,12 +86,10 @@
     .member { display: flex; flex-direction:column; align-items:stretch; text-align:left; background:none; border:0; padding:0; min-width:0; }
     .member .photo { width: 100%; flex:none; aspect-ratio:3/4; transition:transform .22s; }
     .member .photo img { object-position: var(--card-photo-position, center); }
-    .member .photo.has-image .number { padding:3px 6px; background:#fffffff0; }
     .member:nth-child(even) .photo { background: linear-gradient(145deg,var(--pale-sky),var(--blue-wash)); }
     @media(hover:hover) {
       .member:hover .photo { transform: translateY(-4px); }
     }
-    .number { position: absolute; top:12px; left:14px; z-index:3; font-size:.6875rem; color:var(--muted); letter-spacing:.12em; }
     .member .photo,.member-meta,.member-meta .member-name,.member-meta .role { display: block; }
     .member-meta { flex: 1; padding:14px 0 12px; border-bottom:1px solid var(--line); }
     .member-title { display: flex; align-items:center; justify-content:space-between; gap:7px; }
@@ -92,10 +98,11 @@
     .detail-info h2 .member-symbol { width: .72em; height:.72em; vertical-align:.015em; margin-left:.07em; }
     .member-meta .member-name { font-size: .875rem; color:var(--muted); margin-top:7px; }
     .member-meta .role { font-size: .75rem; letter-spacing:.035em; color:var(--deep); font-weight:800; margin-top:5px; }
-    .you { display: flex; align-items:center; justify-content:space-between; gap:20px; border:1px solid var(--line); padding:23px 28px; margin-top:28px; background:var(--pale-sky); }
+    .you { display: flex; align-items:center; gap:20px; border:1px solid var(--line); padding:23px 28px; margin-top:28px; background:var(--pale-sky); }
     .you strong { display: inline-flex; align-items:center; gap:9px; font-size:1.5625rem; letter-spacing:-.04em; color:var(--deep); }
     .you p { font-size: .9375rem; color:var(--muted); }
     .album-grid { display: grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); gap:clamp(30px,6vw,90px); align-items:center; }
+    .album-grid:has(.title-track[open]) { align-items:start; }
     .cover { height: auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
     .album-info h3 { font-size: clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
     .album-info .desc { font-size: 1rem; color:var(--muted); margin:20px 0 27px; line-height:1.9; }
@@ -106,9 +113,20 @@
     .track-name { font-size: 1rem; font-weight:600; overflow-wrap:anywhere; line-height:1.45; }
     .is-title .track-name { font-weight: 800; }
     .track-tag { color: var(--ink); background:var(--soda-blue); font-size:.75rem; letter-spacing:.05em; padding:3px 7px; font-weight:800; }
-    .album-audio { width: 100%; margin-top:15px; }
+    .track-title { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-width:0; }
+    .track-title .track-tag { flex:none; font-size:.6875rem; padding:2px 6px; }
+    .title-track summary { list-style:none; cursor:pointer; }
+    .title-track summary:hover { background:var(--photo-blue); }
+    .lyrics-toggle { display:inline-flex; align-items:center; justify-content:end; gap:6px; color:var(--deep); font-size:.75rem; white-space:nowrap; }
+    .lyrics-chevron { display:inline-block; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+    .title-track[open] .lyrics-chevron { transform:translateY(2px) rotate(225deg); }
+    .track-lyrics { padding:22px clamp(16px,3vw,30px); border-bottom:1px solid var(--line); background:#fff; color:var(--ink); overflow-wrap:anywhere; }
+    .track-lyrics h4 { margin:0 0 18px; font-size:1rem; }
+    .lyric-verse { margin:0 0 18px; }
+    .lyric-verse:last-child { margin-bottom:0; }
+    .lyric-verse h5 { margin:0 0 4px; color:var(--deep); font-size:.8125rem; font-weight:800; }
+    .lyric-verse p { line-height:1.8; }
     .credits { font-size: 12px; color:var(--muted); margin-top:17px; }
-    .audio-note { font-size: 12px; color:var(--muted); margin-top:12px; }
     .schedule-list { border-top: 2px solid var(--ink); }
     .schedule-row { display: grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; padding:22px 5px; border-bottom:1px solid var(--line); }
     .schedule-row .date { line-height: 1.1; font-size:34px; letter-spacing:-.05em; font-weight:800; color:var(--deep); }
@@ -117,22 +135,25 @@
     .schedule-row .type { font-size: 10px; color:var(--muted); letter-spacing:.1em; margin-bottom:5px; font-weight:bold; }
     .schedule-row .status { font-size: 11px; color:var(--muted); }
     .schedule-note { font-size: 12px; color:var(--muted); margin-top:16px; }
-    .media-card { max-width: 609px; }
+    .media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+    .media-card { min-width:0; }
     .media-art { aspect-ratio: 16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--photo-blue); color:var(--deep); gap:7px; }
     .media-art:before,.media-art:after { content: ""; position:absolute; width:70%; height:100%; border:1px solid #ffffff9a; border-radius:50%; transform:rotate(-24deg); pointer-events:none; }
     .media-art:after { width: 95%; height:120%; }
     .media-art h3 { font-size: clamp(23px,4vw,41px); letter-spacing:-.06em; z-index:1; }
     .media-art .sub { z-index: 1; }
+    .media-art.mv img { width:100%; height:100%; object-fit:cover; }
+    .media-art.mv::before,.media-art.mv::after { content:none; }
     .media-card h4 { font-size: 15px; margin:13px 0 4px; }
     .media-card p { font-size: 12px; color:var(--muted); }
     .notice-list { border-top: 2px solid var(--ink); }
-    details { border-bottom: 1px solid var(--line); }
-    summary { list-style: none; display:flex; align-items:center; gap:18px; padding:20px 4px; cursor:pointer; }
+    .notice-list details { border-bottom: 1px solid var(--line); }
+    .notice-list summary { list-style: none; display:flex; align-items:center; gap:18px; padding:20px 4px; cursor:pointer; }
     summary::-webkit-details-marker { display: none; }
-    summary .tag { min-width: 46px; color:var(--muted); font-size:11px; font-weight:800; }
-    summary strong { flex: 1; font-size:15px; font-weight:650; }
-    summary .plus { font-size: 23px; color:var(--muted); font-weight:400; }
-    details[open] .plus { transform: rotate(45deg); }
+    .notice-list summary .tag { min-width: 46px; color:var(--muted); font-size:11px; font-weight:800; }
+    .notice-list summary strong { flex: 1; font-size:15px; font-weight:650; }
+    .notice-list summary .plus { font-size: 23px; color:var(--muted); font-weight:400; }
+    .notice-list details[open] .plus { transform: rotate(45deg); }
     .notice-body { background: var(--pale-sky); padding:22px 25px; margin-bottom:14px; color:var(--muted); font-size:1rem; }
     .notice-body p+p { margin-top: .45rem; }
     .footer { background: var(--blue-wash); padding:45px 0 36px; border-top:1px solid var(--line); }
@@ -177,28 +198,26 @@
       .wrap { width: calc(100% - 48px); }
       .nav { gap: 15px; }
       .nav a { font-size: .75rem; }
-      .hero-grid { min-height: 360px; }
-      .hero-photo { min-height: 360px; }
       .section { padding: 64px 0; }
       .members { gap: 13px; }
+    }
+    @media(max-width:900px) {
+      .hero-grid { grid-template-columns: 1fr; }
     }
     @media(max-width:700px) {
       html { scroll-padding-top: 68px; }
       .header { height: 62px; }
       .wrap { width: calc(100% - 36px); }
       .brand img { width: 108px; }
+      .head { gap:12px; }
       .menu { display: grid; }
       .nav { display: none; position:absolute; left:0; right:0; top:61px; background:#fff; padding:18px 25px 24px; box-shadow:0 15px 25px #253e4d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; }
       .nav.open { display: flex; }
       .nav a { font-size: 16px; padding:13px 0; border-bottom:1px solid var(--line); }
       .hero { padding-top: 23px; }
-      .hero-grid { grid-template-columns: 1fr; }
       .hero-copy { padding: 30px 24px 28px; }
       .hero-copy h1 { font-size: clamp(2.5rem,11vw,4.5rem); margin:18px 0 13px; }
       .action { margin-top: 19px; padding:10px 14px; }
-      .hero-photo { min-height: 0; aspect-ratio:16/10; }
-      .photo-caption { bottom: 20px; left:20px; font-size:8px; }
-      .hero-photo::after { inset: 11px; }
       .hero-top .micro,.hero-foot .micro { font-size: .6875rem; letter-spacing:.09em; }
       .hero-foot .index { font-size: 9px; }
       .hero-foot .index i { width: 20px; }
@@ -217,10 +236,14 @@
       .schedule-row .date { font-size: 28px; }
       .schedule-row .event { font-size: .9375rem; }
       .schedule-row .status { grid-column: 2; }
+      .media-grid { grid-template-columns:1fr; gap:25px; }
+      .title-track .track { gap:8px; padding-inline:10px; }
+      .title-track .track-name { font-size:.9375rem; }
+      .title-track .track-title { column-gap:6px; }
       .footer-main { align-items: flex-start; }
       .footer img { width: 105px; }
-      summary { gap: 10px; padding:16px 2px; }
-      summary strong { font-size: .9375rem; }
+      .notice-list summary { gap: 10px; padding:16px 2px; }
+      .notice-list summary strong { font-size: .9375rem; }
       .dialog { width: calc(100% - 18px); max-height:94vh; max-height:94dvh; }
       .detail-top { grid-template-columns: 1fr; gap:20px; padding:18px; }
       .detail-top .photo { aspect-ratio: 4/5; max-height:470px; }
@@ -229,6 +252,10 @@
       .qa .a { margin-left: 0; }
       .detail-nav { padding: 12px 18px; }
       .dialog-header { padding: 12px 18px; }
+    }
+    @media(max-width:360px) {
+      .lyrics-toggle { min-width:16px; padding-right:2px; }
+      .lyrics-toggle-label { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
     }
     @media(prefers-reduced-motion:reduce) {
       * { scroll-behavior: auto!important; transition:none!important; }
@@ -239,12 +266,23 @@
 <body>
   <header class="header">
     <div class="wrap head">
-      <a href="#home" class="brand" aria-label="A-ONE 홈"><img src="./assets/brand/a-one-logo.png" alt="A-ONE"></a><button type="button" class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <a href="#home" class="brand" aria-label="A-ONE 홈"><img src="./assets/brand/a-one-logo.png" alt="A-ONE"></a>
       <nav class="nav" id="navigation" aria-label="주 메뉴">
         <a href="#home" aria-current="location">HOME</a><a href="#profile">PROFILE</a><a href="#discography">DISCOGRAPHY</a><a href="#schedule">SCHEDULE</a><a href="#media">MEDIA</a><a href="#notice">NOTICE</a>
       </nav>
+      <div class="head-actions">
+        <div class="bgm-control">
+          <button type="button" class="bgm-button" id="bgm-toggle" aria-label="배경음악" aria-pressed="false" aria-controls="site-bgm">
+            <span class="bgm-icon" aria-hidden="true"><span class="bgm-play"></span><span class="bgm-pause"></span></span>
+            <span>BGM</span>
+          </button>
+          <p class="bgm-status" id="bgm-status" role="status"></p>
+        </div>
+        <button type="button" class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
     </div>
   </header>
+  <audio id="site-bgm" preload="none" hidden></audio>
   <main id="home">
     <section class="hero">
       <div class="wrap">
@@ -255,11 +293,8 @@
           <div class="hero-copy">
             <span class="eyebrow">1ST DEBUT PROJECT</span><h1>OUR FIRST <span>STEP.</span></h1><p>다섯 개의 목소리, 하나의 시작.<br>우리의 첫 번째 신호, BLUE SIGNAL.</p><a class="action" href="#discography">DISCOVER THE ALBUM <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-photo photo" id="group-photo">
-            <div class="empty" aria-hidden="true">
-              <small>GROUP CONCEPT PHOTO</small>
-            </div>
-            <span class="photo-caption">A-ONE / DEBUT CONCEPT</span>
+          <div class="hero-photo">
+            <img src="./assets/hero/blue-signal-group.webp" width="1582" height="994" fetchpriority="high" alt="비 갠 아침 옥상 트랙에서 다섯 번째 멤버의 자리를 비워둔 에이원 단체 사진">
           </div>
         </div>
         <div class="hero-foot">
@@ -273,13 +308,13 @@
           <div>
             <span class="sub">01 / MEET A-ONE</span><h2>PROFILE</h2>
           </div>
-          <p>서로 다른 다섯 개의 발걸음, 하나의 방향.<br>멤버를 선택해 프로필과 인터뷰를 확인하세요.</p>
+          <p>멤버를 선택해 프로필과 인터뷰를 확인하세요.</p>
         </div>
         <div id="members" class="members">
         </div>
         <noscript><p>멤버 프로필과 인터뷰를 열려면 JavaScript를 켜 주세요.</p></noscript>
         <div class="you">
-          <strong>AND YOU. <span class="jellyfish" aria-hidden="true"></span></strong><p>A-ONE의 다섯 번째 멤버.</p><span class="micro">05 / 05</span>
+          <strong>AND YOU. <span class="jellyfish" aria-hidden="true"></span></strong><p>A-ONE의 다섯 번째 멤버.</p>
         </div>
       </div>
     </section>
@@ -297,12 +332,161 @@
             <span class="eyebrow">DEBUT MINI ALBUM</span><h3>BLUE SIGNAL</h3><p class="desc">미완성이기에 더욱 눈부신 청춘.<br>서로 다른 다섯 개의 발걸음이 하나의 방향을 향해 달려가기 시작한다. 청량한 밴드 사운드와 질주하는 멜로디로 전하는 A-ONE의 첫 이야기.</p>
             <ol class="track-list" role="list" aria-label="BLUE SIGNAL 트랙 목록">
               <li class="track"><span class="track-number">01</span><span class="track-name">First Breath</span></li>
-              <li class="track is-title"><span class="track-number">02</span><span class="track-name">청춘과속 (靑春過速)</span><span class="track-tag">TITLE</span></li>
+              <li>
+                <details class="title-track">
+                  <summary class="track is-title">
+                    <span class="track-number">02</span>
+                    <span class="track-title"><span class="track-name">청춘과속 (靑春過速)</span><span class="track-tag">TITLE</span></span>
+                    <span class="lyrics-toggle"><span class="lyrics-toggle-label">가사</span><span class="lyrics-chevron" aria-hidden="true"></span></span>
+                  </summary>
+                  <section class="track-lyrics" aria-labelledby="youth-overdrive-lyrics">
+                    <h4 id="youth-overdrive-lyrics">청춘과속 가사</h4>
+                    <div class="lyric-verse">
+                      <h5>[YU]</h5>
+                      <p>Oh, oh-oh<br>
+Can you hear my signal?</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[MUON]</h5>
+                      <p>구겨진 운동화 끝에<br>
+아직 마르지 않은 어제<br>
+발끝은 조금 떨려와도<br>
+멈추지 않고 달려가</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[YU]</h5>
+                      <p>창문 너머로 번지는 빛<br>
+유난히 푸르던 하늘<br>
+아무것도 가진 게 없어<br>
+두려울 것도 없었어</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[USER]</h5>
+                      <p>서툴게 내디딘 발끝이<br>
+세상의 속도를 앞질러</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU]</h5>
+                      <p>심장이 터질 듯 뛰는 건<br>
+멈출 수 없는 신호니까</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU &amp; All]</h5>
+                      <p>푸르게, 더 푸르게<br>
+우리의 계절을 달려<br>
+닿을 수 없는 저 하늘까지<br>
+지금의 나를 던질래</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[YU &amp; All]</h5>
+                      <p>부서져도 눈부시게<br>
+다시는 없을 이 순간<br>
+세상이 우리를 모르더라도<br>
+너에게 보낼게</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>Blue, blue signal!</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>Oh, oh-oh<br>
+달려가 끝없이<br>
+Oh, oh-oh<br>
+우리의 푸른 신호</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[HIGH]</h5>
+                      <p>삐뚤어진 선, 낙서 같은 plan<br>
+지워도 남아 있는 꿈의 밑그림<br>
+넘어진 횟수만큼 늘어난 page<br>
+미완성이라 더 재밌는 stage<br>
+<br>
+남들이 정해 놓은 제한속도<br>
+따라갈 생각은 없어, my road<br>
+길을 잃어도 그게 우리 지도<br>
+다섯 개의 발자국, here we go</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[MUON]</h5>
+                      <p>지나간 모든 실패들이<br>
+바람이 되어 등을 밀어</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU]</h5>
+                      <p>두 번 다시 오지 않을 오늘<br>
+지금 이 바람에 몸을 맡겨</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[USER &amp; All]</h5>
+                      <p>푸르게, 더 푸르게<br>
+우리의 계절을 달려<br>
+닿을 수 없는 저 하늘까지<br>
+지금의 나를 던질래</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU  &amp; All]</h5>
+                      <p>부서져도 눈부시게<br>
+다시는 없을 이 순간<br>
+세상이 우리를 모르더라도<br>
+너에게 보낼게</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>Blue, blue signal!</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[YU]</h5>
+                      <p>언젠가 오늘의 우리가<br>
+낡은 사진 속에 남는다면</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[USER]</h5>
+                      <p>서툴고 어설펐던 모든 날을<br>
+사랑했다고 말할 수 있기를</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU]</h5>
+                      <p>끝이 아닌 시작이라고<br>
+목이 쉬도록 외쳐 볼게</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>푸르게, 더 푸르게<br>
+우리의 계절을 달려<br>
+눈물이 바람에 흩어질 만큼<br>
+더 멀리 너와 달릴래</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[IRU  &amp; All]</h5>
+                      <p>부서져도 눈부시게<br>
+미완성이기에 빛나는<br>
+세상에 단 하나뿐인 우리의<br>
+가장 푸르렀던 순간</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>Blue, blue signal!</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[All]</h5>
+                      <p>Oh, oh-oh<br>
+아직 끝나지 않은<br>
+Oh, oh-oh<br>
+우리라는 이야기</p>
+                    </div>
+                    <div class="lyric-verse">
+                      <h5>[YU]</h5>
+                      <p>Can you hear my signal?</p>
+                    </div>
+                  </section>
+                </details>
+              </li>
               <li class="track"><span class="track-number">03</span><span class="track-name">SODA!</span></li>
               <li class="track"><span class="track-number">04</span><span class="track-name">우리의 계절</span></li>
               <li class="track"><span class="track-number">05</span><span class="track-name">Offline</span></li>
             </ol>
-            <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p><p class="audio-note" id="audio-note">음원은 현재 홈페이지에 제공되지 않습니다.</p><audio id="album-audio" controls hidden preload="none" class="album-audio" aria-label="청춘과속 음원"></audio>
+            <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p>
           </div>
         </div>
       </div>
@@ -352,12 +536,20 @@
           </div>
           <p>무대 밖, 에이원의 또 다른 모습.</p>
         </div>
-        <article class="media-card">
-          <div class="media-art">
-            <span class="sub">A-ONE ORIGINAL CONTENTS / EP.01</span><h3>아무튼, 휴가.</h3><span class="micro">COMING SOON</span>
-          </div>
-          <h4>[A-ONE LOG] 저희가 직접 밥을 해 먹으라고요?</h4><p>자체 콘텐츠 · 공개 예정</p>
-        </article>
+        <div class="media-grid">
+          <article class="media-card">
+            <div class="media-art">
+              <span class="sub">A-ONE ORIGINAL CONTENTS / EP.01</span><h3>아무튼, 휴가.</h3><span class="micro">COMING SOON</span>
+            </div>
+            <h4>[A-ONE LOG] 저희가 직접 밥을 해 먹으라고요?</h4><p>자체 콘텐츠 · 공개 예정</p>
+          </article>
+          <article class="media-card">
+            <div class="media-art mv">
+              <img src="./assets/media/youth-overdrive-mv.webp" width="1672" height="941" loading="lazy" decoding="async" alt="노을과 조명이 비치는 붉은 운동장 트랙 옆에 흰 글씨로 쓴 청춘과속">
+            </div>
+            <h4>청춘과속 (靑春過速) Official Music Video</h4><p>뮤직비디오</p>
+          </article>
+        </div>
       </div>
     </section>
     <section id="notice" class="section">
@@ -418,11 +610,10 @@
     </div>
   </dialog>
   <script>
-    // 공개할 사진과 음원은 index.html 기준의 상대 경로로 입력하세요.
     // 챗봇 링크는 공개 URL이 생기면 입력하세요.
-    const GROUP_PHOTO = '';
-    // Use a separate file under ./assets/audio/ when the track is available.
-    const TITLE_AUDIO = '';
+    // MP3 파일을 이 경로에 두면 첫 재생 시 불러옵니다.
+    const BGM_AUDIO = './assets/audio/youth-overdrive.mp3';
+    const BGM_START = 47;
     const PLAY_URL = '';
 
     const commonQuestions = [
@@ -593,10 +784,9 @@
       image.src = source;
     }
 
-    function photoPlaceholder(memberIndex) {
+    function photoPlaceholder() {
       return `
         <span class="empty" aria-hidden="true"><small>CONCEPT PHOTO</small></span>
-        <span class="number" aria-hidden="true">${memberPosition(memberIndex)}</span>
       `;
     }
 
@@ -605,7 +795,7 @@
         <button type="button" class="member" data-index="${index}"
           aria-haspopup="dialog" aria-controls="profile-dialog"
           aria-label="${member.name} 프로필 및 인터뷰 보기">
-          <span class="photo">${photoPlaceholder(index)}</span>
+          <span class="photo">${photoPlaceholder()}</span>
           <span class="member-meta">
             <span class="member-title">
               <span class="stage-name">${member.stage}</span>
@@ -630,7 +820,7 @@
 
     function profilePhoto(member) {
       const cover = member.photos[0];
-      if (!cover) return `<div class="photo">${photoPlaceholder(currentMember)}</div>`;
+      if (!cover) return `<div class="photo">${photoPlaceholder()}</div>`;
 
       return `
         <div class="detail-gallery">
@@ -745,7 +935,11 @@
     }
     const menuIsOpen = () => menu.getAttribute('aria-expanded') === 'true';
 
-    menu.addEventListener('click', () => setMenuOpen(!menuIsOpen()));
+    menu.addEventListener('click', () => {
+      const open = !menuIsOpen();
+      setMenuOpen(open);
+      if (open) navLinks[0]?.focus({ preventScroll: true });
+    });
     nav.addEventListener('click', event => {
       if (event.target.closest('a')) setMenuOpen(false);
     });
@@ -776,29 +970,52 @@
     }
 
     function setupOptionalContent() {
-      loadPhoto(document.getElementById('group-photo'), GROUP_PHOTO, 'A-ONE 단체 콘셉트 포토');
-
       if (PLAY_URL) {
         const link = document.getElementById('play-link');
         link.href = PLAY_URL;
         link.hidden = false;
       }
+    }
 
-      if (TITLE_AUDIO) {
-        const player = document.getElementById('album-audio');
-        const note = document.getElementById('audio-note');
-        player.addEventListener('error', () => {
-          player.hidden = true;
-          note.hidden = false;
-        });
-        player.src = TITLE_AUDIO;
-        player.hidden = false;
-        note.hidden = true;
+    function setupBackgroundMusic() {
+      const button = document.getElementById('bgm-toggle');
+      const audio = document.getElementById('site-bgm');
+      const status = document.getElementById('bgm-status');
+
+      function syncPlaybackState() {
+        button.setAttribute('aria-pressed', String(!audio.paused && !audio.ended));
       }
+
+      for (const event of ['play', 'pause', 'ended', 'error']) {
+        audio.addEventListener(event, syncPlaybackState);
+      }
+
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+
+        if (!audio.paused && !audio.ended) {
+          audio.pause();
+          return;
+        }
+
+        const needsSource = !audio.hasAttribute('src') || audio.error;
+        if (needsSource) audio.src = BGM_AUDIO;
+
+        // Set the initial seek before play() so both happen in the same gesture.
+        if (needsSource || audio.ended) audio.currentTime = BGM_START;
+        try {
+          await audio.play();
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          status.textContent = '음원을 불러오지 못했어요.';
+          syncPlaybackState();
+        }
+      });
     }
 
     renderMemberCards();
     setupOptionalContent();
+    setupBackgroundMusic();
     highlightCurrentSection();
     window.addEventListener('scroll', highlightCurrentSection, { passive: true });
     window.addEventListener('resize', highlightCurrentSection);
