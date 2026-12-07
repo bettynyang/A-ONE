@@ -123,9 +123,10 @@
     .track-lyrics { padding:22px clamp(16px,3vw,30px); border-bottom:1px solid var(--line); background:#fff; color:var(--ink); overflow-wrap:anywhere; }
     .track-lyrics h4 { margin:0 0 18px; font-size:1rem; }
     .lyric-verse { margin:0 0 18px; }
-    .lyric-verse:last-child { margin-bottom:0; }
     .lyric-verse h5 { margin:0 0 4px; color:var(--deep); font-size:.8125rem; font-weight:800; }
     .lyric-verse p { line-height:1.8; }
+    .lyrics-close { display:flex; align-items:center; gap:8px; min-height:44px; margin:24px auto 0; padding:0 14px; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); font-size:.875rem; font-weight:700; }
+    .lyrics-close:hover { background:var(--blue-wash); }
     .credits { font-size: 12px; color:var(--muted); margin-top:17px; }
     .schedule-list { border-top: 2px solid var(--ink); }
     .schedule-row { display: grid; grid-template-columns:100px 1fr auto; gap:20px; align-items:center; padding:22px 5px; border-bottom:1px solid var(--line); }
@@ -294,7 +295,7 @@
             <span class="eyebrow">1ST DEBUT PROJECT</span><h1>OUR FIRST <span>STEP.</span></h1><p>다섯 개의 목소리, 하나의 시작.<br>우리의 첫 번째 신호, BLUE SIGNAL.</p><a class="action" href="#discography">DISCOVER THE ALBUM <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-photo">
-            <img src="./assets/hero/blue-signal-group.webp" width="1582" height="994" fetchpriority="high" alt="비 갠 아침 옥상 트랙에서 다섯 번째 멤버의 자리를 비워둔 에이원 단체 사진">
+            <img src="./assets/hero/blue-signal-group.webp" width="1536" height="1024" fetchpriority="high" alt="푸른 옥상 트랙에서 다섯 번째 멤버의 자리를 비워둔 에이원 단체 사진">
           </div>
         </div>
         <div class="hero-foot">
@@ -479,6 +480,7 @@ Oh, oh-oh<br>
                       <h5>[YU]</h5>
                       <p>Can you hear my signal?</p>
                     </div>
+                    <button class="lyrics-close" type="button" hidden>가사 접기 <span class="lyrics-chevron" aria-hidden="true"></span></button>
                   </section>
                 </details>
               </li>
@@ -977,6 +979,19 @@ Oh, oh-oh<br>
       }
     }
 
+    function setupLyricsClose() {
+      const track = document.querySelector('.title-track');
+      const summary = track.querySelector('summary');
+      const button = track.querySelector('.lyrics-close');
+
+      button.addEventListener('click', () => {
+        track.open = false;
+        summary.focus({ preventScroll: true });
+        summary.scrollIntoView({ block: 'start' });
+      });
+      button.hidden = false;
+    }
+
     function setupBackgroundMusic() {
       const button = document.getElementById('bgm-toggle');
       const audio = document.getElementById('site-bgm');
@@ -1015,6 +1030,7 @@ Oh, oh-oh<br>
 
     renderMemberCards();
     setupOptionalContent();
+    setupLyricsClose();
     setupBackgroundMusic();
     highlightCurrentSection();
     window.addEventListener('scroll', highlightCurrentSection, { passive: true });
