@@ -23,6 +23,7 @@
     html { scroll-behavior: smooth; scroll-padding-top:88px; }
     body { margin: 0; color:var(--ink); background:#fff; font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; line-height:1.65; -webkit-tap-highlight-color:transparent; }
     [hidden] { display: none!important; }
+    .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     button,a { touch-action: manipulation; }
     button { font: inherit; color:inherit; cursor:pointer; }
     a { color: inherit; text-decoration:none; }
@@ -33,15 +34,25 @@
     .wrap { width: min(var(--max),calc(100% - 88px)); margin:auto; }
     .header { height: 76px; background:#ffffffef; backdrop-filter:blur(16px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
     .head { height: 100%; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .head .brand { flex:none; }
     .brand img { width: 128px; }
     .nav { display: flex; gap:28px; align-items:center; }
     .nav a { font-size: .8125rem; font-weight:800; letter-spacing:.07em; transition:color .2s; }
     .nav a:hover,.nav a[aria-current=location] { color: var(--deep); }
-    .menu { display: none; place-items:center; min-width:44px; min-height:44px; border:0; background:none; padding:8px; }
+    .menu { display: none; flex:none; place-items:center; min-width:44px; min-height:44px; border:0; background:none; padding:8px; }
     .menu svg { width: 24px; display:block; }
-    .head-actions { display:flex; flex:none; align-items:center; gap:8px; }
-    .listen-link { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:0 11px; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); font-size:.8125rem; font-weight:800; white-space:nowrap; }
-    .listen-link:hover { background:var(--blue-wash); border-color:var(--deep); }
+    .head-actions { display:flex; min-width:0; align-items:center; gap:8px; }
+    .header-player { position:relative; display:flex; align-items:center; min-width:0; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); }
+    .header-play { display:grid; flex:none; place-items:center; min-width:44px; min-height:44px; padding:0; border:0; border-radius:6px; background:none; }
+    .header-play:hover { background:var(--blue-wash); }
+    .track-window { width:min(16vw,185px); min-width:0; padding-right:9px; overflow:hidden; font-size:.8125rem; font-weight:750; white-space:nowrap; }
+    .track-text { display:block; overflow:hidden; text-overflow:ellipsis; }
+    .track-repeat { display:none; }
+    .header-player.is-playing .track-line { display:flex; width:max-content; animation:track-scroll 10s linear infinite; }
+    .header-player.is-playing .track-text { display:block; padding-right:28px; }
+    @keyframes track-scroll { to { transform:translateX(-50%); } }
+    .header-player-status { position:absolute; top:calc(100% + 8px); right:0; width:max-content; max-width:190px; padding:6px 9px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--ink); font-size:.8125rem; }
+    .header-player-status:empty { padding:0; border:0; }
     .hero { background: var(--pale-sky); position:relative; overflow:hidden; padding:34px 0 26px; }
     .hero-top,.section-head,.hero-foot { display: flex; align-items:center; justify-content:space-between; gap:16px; }
     .micro { font-size: .75rem; letter-spacing:.16em; font-weight:700; color:var(--muted); }
@@ -71,6 +82,18 @@
     .hero-foot .index i { width: 40px; height:2px; background:var(--soda-blue); }
     .section { padding: 85px 0; }
     .section.alt { background: var(--pale-sky); }
+    #discography { color:var(--ink); transition:background-color .28s; }
+    #discography[data-release-theme="violet"] {
+      /* Shift hue by 55 degrees while preserving saturation and lightness. */
+      --soda-blue: hsl(256.429 85.135% 70.980%);
+      --pale-sky: hsl(267.308 100% 97.451%);
+      --blue-wash: hsl(262.692 86.667% 94.118%);
+      --photo-blue: hsl(264.302 84.314% 90%);
+      --line: hsl(263.966 52.727% 89.216%);
+      --ink: hsl(269.286 30.435% 18.039%);
+      --muted: hsl(268.333 21.951% 40.196%);
+      --deep: hsl(262.216 54.802% 34.706%);
+    }
     .section-head { align-items: flex-end; margin-bottom:30px; }
     .section-head h2 { font-size: clamp(31px,4vw,49px); line-height:1.12; letter-spacing:-.045em; font-weight:850; margin-top:7px; }
     .section-head p { word-break: keep-all; overflow-wrap:anywhere; font-size:.9375rem; color:var(--muted); max-width:360px; text-align:right; }
@@ -94,21 +117,24 @@
     .you { display: flex; align-items:center; gap:20px; border:1px solid var(--line); padding:23px 28px; margin-top:28px; background:var(--pale-sky); }
     .you strong { display: inline-flex; align-items:center; gap:9px; font-size:1.5625rem; letter-spacing:-.04em; color:var(--deep); }
     .you p { font-size: .9375rem; color:var(--muted); }
-    .release-nav { display:flex; align-items:center; gap:8px; margin-top:12px; }
-    .release-nav button { display:grid; place-items:center; width:44px; min-height:44px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--deep); font-size:1.5rem; line-height:1; }
-    .release-nav button[aria-disabled="true"] { opacity:.4; cursor:default; }
-    .release-nav button[aria-disabled="false"]:hover { background:var(--blue-wash); }
+    .discography-layout.has-releases { display:grid; grid-template-columns:clamp(32px,6vw,52px) minmax(0,1fr) clamp(32px,6vw,52px); column-gap:clamp(2px,1vw,12px); width:min(calc(var(--max) + 128px),calc(100% - 24px)); }
+    .discography-content { grid-area:1 / 2; }
+    .release-arrow { display:grid; grid-row:1; align-self:start; place-items:center; min-height:64px; margin-top:clamp(155px,23vw,320px); padding:0; border:0; border-radius:8px; background:transparent; color:var(--deep); }
+    .release-arrow:first-of-type { grid-column:1; }
+    .release-arrow:last-of-type { grid-column:3; }
+    .release-arrow:hover { background:var(--blue-wash); }
+    .release-arrow::before { content:""; width:clamp(12px,2vw,24px); aspect-ratio:1; border:solid currentColor; border-width:0 2px 2px 0; transform:translateX(-16%) rotate(-45deg); }
+    .release-arrow:first-of-type::before { transform:translateX(16%) rotate(135deg); }
     .release-list { overflow:clip; }
-    .release-list.can-swipe { touch-action:pan-y pinch-zoom; }
+    .has-releases .release-list { touch-action:pan-y pinch-zoom; }
     .album-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); grid-template-areas:"cover heading" "cover info"; grid-template-rows:auto 1fr; column-gap:clamp(30px,6vw,90px); row-gap:20px; align-items:start; }
     .album-grid > .cover { grid-area:cover; height:auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
-    .cover-placeholder { background:var(--pale-sky); }
     .album-heading { grid-area:heading; }
-    .album-heading h3 { font-size:clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
+    .album-heading h3 { font-size:clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; overflow-wrap:anywhere; }
     .album-play { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 15px; border:1px solid var(--deep); border-radius:7px; background:var(--deep); color:#fff; font-size:.9375rem; font-weight:800; }
     .album-play:hover,.album-play.is-playing { background:var(--pale-sky); color:var(--deep); }
-    .album-play-icon { width:0; height:0; border-block:5px solid transparent; border-left:8px solid currentColor; }
-    .album-play.is-playing .album-play-icon { width:9px; height:10px; border:0; border-inline:3px solid currentColor; }
+    .play-icon { width:0; height:0; border-block:5px solid transparent; border-left:8px solid currentColor; }
+    .is-playing .play-icon { width:9px; height:10px; border:0; border-inline:3px solid currentColor; }
     .album-audio-status { color:var(--muted); font-size:.8125rem; }
     .album-audio-status:not(:empty) { margin-top:6px; }
     .album-info { grid-area:info; }
@@ -212,16 +238,19 @@
     @media(max-width:900px) {
       .hero-grid { grid-template-columns: 1fr; }
     }
+    @media(max-width:880px) {
+      .menu { display:grid; }
+      .nav { display:none; position:absolute; left:0; right:0; top:100%; background:#fff; padding:18px 25px 24px; box-shadow:0 15px 25px #253e4d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; }
+      .nav.open { display:flex; }
+      .nav a { font-size:16px; padding:13px 0; border-bottom:1px solid var(--line); }
+      .track-window { width:clamp(68px,30vw,185px); }
+    }
     @media(max-width:700px) {
       html { scroll-padding-top: 68px; }
       .header { height: 62px; }
       .wrap { width: calc(100% - 36px); }
       .brand img { width: 108px; }
       .head { gap:12px; }
-      .menu { display: grid; }
-      .nav { display: none; position:absolute; left:0; right:0; top:61px; background:#fff; padding:18px 25px 24px; box-shadow:0 15px 25px #253e4d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; }
-      .nav.open { display: flex; }
-      .nav a { font-size: 16px; padding:13px 0; border-bottom:1px solid var(--line); }
       .hero { padding-top: 23px; }
       .hero-copy { padding: 30px 24px 28px; }
       .hero-copy h1 { font-size: clamp(2.5rem,11vw,4.5rem); margin:18px 0 13px; }
@@ -231,6 +260,8 @@
       .hero-foot .index i { width: 20px; }
       .section { padding: 52px 0; }
       .section-head { margin-bottom: 22px; align-items:flex-start; flex-direction:column; gap:9px; }
+      .discography-layout.has-releases { width:calc(100% - 12px); }
+      .release-arrow { min-height:52px; margin-top:calc(185px + 39vw); }
       .section-head p { text-align: left; }
       .members { grid-template-columns: repeat(2,minmax(0,1fr)); gap:21px 12px; }
       .member-title .stage-name { font-size: 1.4375rem; }
@@ -267,6 +298,9 @@
     }
     @media(prefers-reduced-motion:reduce) {
       * { scroll-behavior: auto!important; transition:none!important; }
+      .header-player.is-playing .track-line { display:block; width:auto; animation:none; }
+      .header-player.is-playing .track-text { padding-right:0; }
+      .header-player.is-playing .track-repeat { display:none; }
     }
     .jellyfish { --symbol-mask: url("./assets/symbols/you.png"); width:26px; height:26px; flex:none; background:currentColor; -webkit-mask:var(--symbol-mask) center/contain no-repeat; mask:var(--symbol-mask) center/contain no-repeat; }
   </style>
@@ -279,7 +313,12 @@
         <a href="#home" aria-current="location">HOME</a><a href="#profile">PROFILE</a><a href="#discography">DISCOGRAPHY</a><a href="#schedule">SCHEDULE</a><a href="#media">MEDIA</a><a href="#notice">NOTICE</a>
       </nav>
       <div class="head-actions">
-        <a class="listen-link" href="#discography">노래 듣기</a>
+        <div class="header-player" role="group" aria-label="음악 플레이어" hidden>
+          <button class="header-play" type="button" aria-label="재생" aria-controls="site-bgm"><span class="play-icon" aria-hidden="true"></span></button>
+          <div class="track-window" aria-hidden="true"><div class="track-line"><span class="track-text"></span><span class="track-text track-repeat"></span></div></div>
+          <span class="visually-hidden current-track-status" role="status"></span>
+          <p class="header-player-status" role="status"></p>
+        </div>
         <button type="button" class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
       </div>
     </div>
@@ -321,24 +360,21 @@
       </div>
     </section>
     <section id="discography" class="section alt">
-      <div class="wrap">
+      <div class="wrap discography-layout">
+        <button class="release-arrow" type="button" data-release-step="-1" aria-controls="release-list" aria-label="이전 앨범" hidden></button>
+        <button class="release-arrow" type="button" data-release-step="1" aria-controls="release-list" aria-label="다음 앨범" hidden></button>
+        <div class="discography-content">
         <div class="section-head">
           <div>
             <span class="sub">02 / OUR MUSIC</span><h2>DISCOGRAPHY</h2>
           </div>
-          <div>
-            <p>A-ONE이 세상에 보내는 첫 번째 신호.</p>
-            <div class="release-nav" role="group" aria-label="앨범 넘기기" hidden>
-              <button type="button" data-release-step="-1" aria-controls="release-list" aria-label="이전 앨범">‹</button>
-              <button type="button" data-release-step="1" aria-controls="release-list" aria-label="다음 앨범">›</button>
-            </div>
-          </div>
+          <p id="release-caption">A-ONE이 세상에 보내는 첫 번째 신호.</p>
         </div>
         <div class="release-list" id="release-list">
         <article class="album-grid" aria-labelledby="blue-signal-title">
           <div class="album-heading">
             <span class="eyebrow">DEBUT MINI ALBUM</span><h3 id="blue-signal-title" tabindex="-1">BLUE SIGNAL</h3>
-            <button class="album-play" type="button" data-track="청춘과속" data-audio="./assets/audio/youth-overdrive.mp3" aria-controls="site-bgm" hidden><span class="album-play-icon" aria-hidden="true"></span><span class="album-play-label">청춘과속 듣기</span></button>
+            <button class="album-play" type="button" data-track="청춘과속" data-track-title="청춘과속(靑春過速) - A-ONE" data-audio="./assets/audio/youth-overdrive.mp3" aria-controls="site-bgm" hidden><span class="play-icon" aria-hidden="true"></span><span class="album-play-label">청춘과속 듣기</span></button>
             <p class="album-audio-status" role="status"></p>
           </div>
           <img class="cover" width="1254" height="1254" decoding="async" loading="lazy" src="./assets/albums/blue-signal.webp" alt="A-ONE BLUE SIGNAL 데뷔 미니앨범 재킷">
@@ -504,17 +540,112 @@ Oh, oh-oh<br>
             <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p>
           </div>
         </article>
-        <article class="album-grid" aria-labelledby="single-preview-title">
+        <article class="album-grid" aria-labelledby="one-more-step-title" data-release-theme="violet" data-release-caption="별빛 아래, 너와 조금 더 걷고 싶은 밤.">
           <div class="album-heading">
-            <span class="eyebrow">DIGITAL SINGLE</span><h3 id="single-preview-title" tabindex="-1">디지털싱글앨범</h3>
+            <span class="eyebrow">DIGITAL SINGLE</span><h3 id="one-more-step-title" tabindex="-1">조금만 더 걸을까</h3>
+            <button class="album-play" type="button" data-track="조금만 더 걸을까" data-track-title="조금만 더 걸을까 - A-ONE" data-audio="./assets/audio/every-night-every-star.mp3" aria-controls="site-bgm" hidden><span class="play-icon" aria-hidden="true"></span><span class="album-play-label">조금만 더 걸을까 듣기</span></button>
+            <p class="album-audio-status" role="status"></p>
           </div>
-          <div class="cover cover-placeholder" aria-hidden="true"></div>
+          <img class="cover" width="1254" height="1254" decoding="async" loading="lazy" src="./assets/albums/one-more-step.webp" alt="별빛 속 다섯 개 유리 패널이 이어진 A-ONE 조금만 더 걸을까 싱글 재킷">
           <div class="album-info">
-            <ol class="track-list" role="list" aria-label="디지털싱글앨범 트랙 목록">
-              <li class="track"><span class="track-number">01</span><span class="track-name">Blue Hour</span></li>
+            <ol class="track-list" role="list" aria-label="조금만 더 걸을까 트랙 목록">
+              <li>
+                <details class="title-track">
+                  <summary class="track is-title">
+                    <span class="track-number">01</span>
+                    <span class="track-title"><span class="track-name">조금만 더 걸을까</span><span class="track-tag">TITLE</span></span>
+                    <span class="lyrics-toggle"><span class="lyrics-toggle-label">가사</span><span class="lyrics-chevron" aria-hidden="true"></span></span>
+                  </summary>
+                  <section class="track-lyrics" aria-labelledby="one-more-step-lyrics">
+                    <h4 id="one-more-step-lyrics">조금만 더 걸을까 가사</h4>
+                    <p class="lyric-verse">조금만 더 걸을까<br>
+오늘 밤은 왠지<br>
+너를 보내기 아쉬워</p>
+                    <p class="lyric-verse">낮의 열기가 식은 거리<br>
+하나둘 켜지는 가로등<br>
+너와 나 사이 좁은 틈으로<br>
+선선한 바람이 불어와</p>
+                    <p class="lyric-verse">탄산이 빠진 소다처럼<br>
+느슨해지는 시간 속에<br>
+같은 속도로 걷는 우리가<br>
+나는 꽤 마음에 들어</p>
+                    <p class="lyric-verse">왼발, 오른발, 나란히<br>
+보폭을 맞춰, 천천히<br>
+네 집이 이렇게 가까웠나<br>
+오늘따라 좀 아쉬운데</p>
+                    <p class="lyric-verse">발끝은 자꾸, 느릿해<br>
+심장만 혼자, 조급해<br>
+아 맞다, 저기<br>
+새로 생긴 카페<br>
+잠깐 들렀다 갈래?</p>
+                    <p class="lyric-verse">수많은 우연을 지나<br>
+하필 너를 만난 건<br>
+어쩌면 아주 오래전부터<br>
+정해져 있었던 걸까</p>
+                    <p class="lyric-verse">별이 빛나는 모든 밤에<br>
+네가 행복하기를 바랄게<br>
+수많은 소원 중 하나쯤은<br>
+우리의 것이기를</p>
+                    <p class="lyric-verse">몇 번의 여름이 찾아와도<br>
+지금처럼 너와 걸을래<br>
+세상에 어떤 아름다운 말도<br>
+오늘의 우릴 닮진 못할 테니</p>
+                    <p class="lyric-verse">Every night, every star<br>
+너에게 닿기를<br>
+Every night, every star<br>
+나의 작은 소원이</p>
+                    <p class="lyric-verse">한 모금, 두 모금, 남은 캔<br>
+미지근해진 것도 모른 채.<br>
+저기 봐 예쁘다. 네 말에<br>
+나도 모르게, 너를 바라봤잖아</p>
+                    <p class="lyric-verse">가로등 아래, 환한 네<br>
+웃음, 내 눈에 가득해<br>
+야 내일은 뭐 해, 모레는 어때<br>
+아, 그럼 우리 주말에 볼래?</p>
+                    <p class="lyric-verse">하나둘 선명해지는 별<br>
+그 사이를 이어 보다가<br>
+우리가 처음 만난 날부터<br>
+하나의 별자리를 그렸어</p>
+                    <p class="lyric-verse">별이 빛나는 모든 밤에<br>
+네가 행복하기를 바랄게<br>
+수많은 소원 중 하나쯤은<br>
+우리의 것이기를</p>
+                    <p class="lyric-verse">몇 번의 여름이 찾아와도<br>
+지금처럼 너와 걸을래<br>
+세상에 어떤 아름다운 말도<br>
+오늘의 우릴 닮진 못할 테니</p>
+                    <p class="lyric-verse">기억하니<br>
+우리 처음 보냈던 푸른빛</p>
+                    <p class="lyric-verse">길고 긴 밤을 건너<br>
+저 하늘 가득 번져 가고 있어</p>
+                    <p class="lyric-verse">어쩌면 우린 서로에게<br>
+가장 가까운 별이 아닐까</p>
+                    <p class="lyric-verse">먼 훗날의 어느 밤에도<br>
+너와 같은 하늘 아래<br>
+같은 소원을 빌 수 있기를</p>
+                    <p class="lyric-verse">별이 빛나는 모든 밤에<br>
+네가 행복하기를 바랄게<br>
+눈부신 세상의 모든 계절이<br>
+너에게 다정하기를</p>
+                    <p class="lyric-verse">우리 함께 걸었던 이 밤이<br>
+언젠가 추억이 된대도<br>
+수많은 별빛 사이에서 언제나<br>
+서로를 알아볼 수 있기를</p>
+                    <p class="lyric-verse">Every night, every star<br>
+너에게 닿기를<br>
+Every night, every star<br>
+우리의 끝없는 여름밤</p>
+                    <p class="lyric-verse">벌써 다 왔네<br>
+조금만 더 걸을까?</p>
+                    <button class="lyrics-close" type="button" hidden>가사 접기 <span class="lyrics-chevron" aria-hidden="true"></span></button>
+                  </section>
+                </details>
+              </li>
+              <li class="track"><span class="track-number">02</span><span class="track-name">(inst.)</span></li>
             </ol>
           </div>
         </article>
+        </div>
         </div>
       </div>
     </section>
@@ -976,7 +1107,7 @@ Oh, oh-oh<br>
         menu.focus();
       }
     });
-    matchMedia('(max-width: 700px)').addEventListener('change', () => setMenuOpen(false));
+    matchMedia('(max-width: 880px)').addEventListener('change', () => setMenuOpen(false));
 
     function highlightCurrentSection() {
       const activeLine = document.querySelector('.header').offsetHeight + 30;
@@ -1018,14 +1149,59 @@ Oh, oh-oh<br>
     function setupAlbumPlayback() {
       const audio = document.getElementById('site-bgm');
       const buttons = document.querySelectorAll('.album-play');
-      let currentButton;
+      const player = document.querySelector('.header-player');
+      const headerButton = player.querySelector('.header-play');
+      const headerStatus = player.querySelector('.header-player-status');
+      const trackWindow = player.querySelector('.track-window');
+      const announcedTrack = player.querySelector('.current-track-status');
+      let currentButton = buttons[0];
+      if (!currentButton) return;
+
+      function showCurrentTrack() {
+        const title = currentButton.dataset.trackTitle;
+        for (const text of trackWindow.querySelectorAll('.track-text')) {
+          text.textContent = title;
+        }
+        trackWindow.title = title;
+        announcedTrack.textContent = title;
+      }
 
       function syncPlaybackState() {
+        const isPlaying = !audio.paused && !audio.ended && !audio.error;
+        player.classList.toggle('is-playing', isPlaying);
+        headerButton.setAttribute('aria-label', isPlaying ? '일시정지' : '재생');
         for (const button of buttons) {
-          const playing = currentButton === button && !audio.paused && !audio.ended && !audio.error;
+          const playing = currentButton === button && isPlaying;
           button.classList.toggle('is-playing', playing);
           const action = playing ? '일시정지' : '듣기';
           button.querySelector('.album-play-label').textContent = `${button.dataset.track} ${action}`;
+        }
+      }
+
+      async function toggleTrack(button, status) {
+        status.textContent = '';
+
+        if (currentButton === button && !audio.paused && !audio.ended && !audio.error) {
+          audio.pause();
+          return;
+        }
+
+        const newTrack = currentButton !== button;
+        if (newTrack) {
+          currentButton = button;
+          showCurrentTrack();
+        }
+        if (newTrack || !audio.hasAttribute('src') || audio.error) {
+          audio.src = button.dataset.audio;
+          syncPlaybackState();
+        }
+
+        try {
+          await audio.play();
+        } catch (error) {
+          if (error.name === 'AbortError' || currentButton !== button) return;
+          status.textContent = '음원을 불러오지 못했어요.';
+          syncPlaybackState();
         }
       }
 
@@ -1035,31 +1211,14 @@ Oh, oh-oh<br>
 
       for (const button of buttons) {
         const status = button.closest('.album-heading').querySelector('.album-audio-status');
-
-        button.addEventListener('click', async () => {
-          status.textContent = '';
-
-          if (currentButton === button && !audio.paused && !audio.ended && !audio.error) {
-            audio.pause();
-            return;
-          }
-
-          if (currentButton !== button || audio.error) {
-            currentButton = button;
-            audio.src = button.dataset.audio;
-            syncPlaybackState();
-          }
-
-          try {
-            await audio.play();
-          } catch (error) {
-            if (error.name === 'AbortError' || currentButton !== button) return;
-            status.textContent = '음원을 불러오지 못했어요.';
-            syncPlaybackState();
-          }
-        });
+        button.addEventListener('click', () => toggleTrack(button, status));
         button.hidden = false;
       }
+
+      headerButton.addEventListener('click', () => toggleTrack(currentButton, headerStatus));
+      showCurrentTrack();
+      syncPlaybackState();
+      player.hidden = false;
     }
 
     function setupReleaseCarousel() {
@@ -1067,30 +1226,26 @@ Oh, oh-oh<br>
       const releases = [...list.children];
       if (releases.length < 2) return;
 
-      const navigation = document.querySelector('.release-nav');
-      const previous = navigation.querySelector('[data-release-step="-1"]');
-      const next = navigation.querySelector('[data-release-step="1"]');
+      const section = list.closest('#discography');
+      const caption = document.getElementById('release-caption');
+      const defaultCaption = caption.textContent;
+      const layout = list.closest('.discography-layout');
+      const arrows = layout.querySelectorAll('.release-arrow');
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let current = 0;
       let swipeStart;
       let motion;
 
-      function updateArrows() {
-        previous.setAttribute('aria-disabled', String(current === 0));
-        next.setAttribute('aria-disabled', String(current === releases.length - 1));
-      }
-
       function moveRelease(step) {
-        const incoming = releases[current + step];
-        if (!incoming) return;
-
         const outgoing = releases[current];
+        current = (current + step + releases.length) % releases.length;
+        const incoming = releases[current];
         const restoreFocus = outgoing.contains(document.activeElement);
         motion?.cancel();
         outgoing.hidden = true;
         incoming.hidden = false;
-        current += step;
-        updateArrows();
+        section.dataset.releaseTheme = incoming.dataset.releaseTheme ?? 'blue';
+        caption.textContent = incoming.dataset.releaseCaption ?? defaultCaption;
 
         if (restoreFocus) incoming.querySelector('h3').focus({ preventScroll: true });
         if (!reducedMotion.matches) {
@@ -1101,8 +1256,10 @@ Oh, oh-oh<br>
         }
       }
 
-      previous.addEventListener('click', () => moveRelease(-1));
-      next.addEventListener('click', () => moveRelease(1));
+      for (const arrow of arrows) {
+        arrow.addEventListener('click', () => moveRelease(Number(arrow.dataset.releaseStep)));
+        arrow.hidden = false;
+      }
       list.addEventListener('touchstart', event => {
         swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
       }, { passive: true });
@@ -1121,9 +1278,7 @@ Oh, oh-oh<br>
       }, { passive: true });
 
       for (const release of releases.slice(1)) release.hidden = true;
-      list.classList.add('can-swipe');
-      updateArrows();
-      navigation.hidden = false;
+      layout.classList.add('has-releases');
     }
 
     renderMemberCards();
