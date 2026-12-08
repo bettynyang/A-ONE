@@ -40,15 +40,8 @@
     .menu { display: none; place-items:center; min-width:44px; min-height:44px; border:0; background:none; padding:8px; }
     .menu svg { width: 24px; display:block; }
     .head-actions { display:flex; flex:none; align-items:center; gap:8px; }
-    .bgm-control { position:relative; }
-    .bgm-button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:6px; padding:0 11px; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); font-size:.75rem; font-weight:800; letter-spacing:.06em; white-space:nowrap; }
-    .bgm-button:hover,.bgm-button[aria-pressed="true"] { background:var(--blue-wash); border-color:var(--deep); }
-    .bgm-icon { width:12px; height:12px; display:grid; place-items:center; }
-    .bgm-play { width:0; height:0; border-block:5px solid transparent; border-left:8px solid currentColor; }
-    .bgm-pause { width:9px; height:10px; border-inline:3px solid currentColor; }
-    .bgm-button[aria-pressed="true"] .bgm-play,.bgm-button[aria-pressed="false"] .bgm-pause { display:none; }
-    .bgm-status { position:absolute; top:calc(100% + 8px); right:0; width:max-content; max-width:210px; padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:white; color:var(--ink); font-size:.8125rem; box-shadow:0 4px 16px #202c3c14; }
-    .bgm-status:empty { padding:0; border:0; box-shadow:none; }
+    .listen-link { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:0 11px; border:1px solid var(--line); border-radius:7px; background:var(--pale-sky); color:var(--deep); font-size:.8125rem; font-weight:800; white-space:nowrap; }
+    .listen-link:hover { background:var(--blue-wash); border-color:var(--deep); }
     .hero { background: var(--pale-sky); position:relative; overflow:hidden; padding:34px 0 26px; }
     .hero-top,.section-head,.hero-foot { display: flex; align-items:center; justify-content:space-between; gap:16px; }
     .micro { font-size: .75rem; letter-spacing:.16em; font-weight:700; color:var(--muted); }
@@ -101,11 +94,24 @@
     .you { display: flex; align-items:center; gap:20px; border:1px solid var(--line); padding:23px 28px; margin-top:28px; background:var(--pale-sky); }
     .you strong { display: inline-flex; align-items:center; gap:9px; font-size:1.5625rem; letter-spacing:-.04em; color:var(--deep); }
     .you p { font-size: .9375rem; color:var(--muted); }
-    .album-grid { display: grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); gap:clamp(30px,6vw,90px); align-items:center; }
-    .album-grid:has(.title-track[open]) { align-items:start; }
-    .cover { height: auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
-    .album-info h3 { font-size: clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
-    .album-info .desc { font-size: 1rem; color:var(--muted); margin:20px 0 27px; line-height:1.9; }
+    .release-nav { display:flex; align-items:center; gap:8px; margin-top:12px; }
+    .release-nav button { display:grid; place-items:center; width:44px; min-height:44px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--deep); font-size:1.5rem; line-height:1; }
+    .release-nav button[aria-disabled="true"] { opacity:.4; cursor:default; }
+    .release-nav button[aria-disabled="false"]:hover { background:var(--blue-wash); }
+    .release-list { overflow:clip; }
+    .release-list.can-swipe { touch-action:pan-y pinch-zoom; }
+    .album-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); grid-template-areas:"cover heading" "cover info"; grid-template-rows:auto 1fr; column-gap:clamp(30px,6vw,90px); row-gap:20px; align-items:start; }
+    .album-grid > .cover { grid-area:cover; height:auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
+    .album-heading { grid-area:heading; }
+    .album-heading h3 { font-size:clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
+    .album-play { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 15px; border:1px solid var(--deep); border-radius:7px; background:var(--deep); color:#fff; font-size:.9375rem; font-weight:800; }
+    .album-play:hover,.album-play.is-playing { background:var(--pale-sky); color:var(--deep); }
+    .album-play-icon { width:0; height:0; border-block:5px solid transparent; border-left:8px solid currentColor; }
+    .album-play.is-playing .album-play-icon { width:9px; height:10px; border:0; border-inline:3px solid currentColor; }
+    .album-audio-status { color:var(--muted); font-size:.8125rem; }
+    .album-audio-status:not(:empty) { margin-top:6px; }
+    .album-info { grid-area:info; }
+    .album-info .desc { font-size:1rem; color:var(--muted); margin:0 0 27px; line-height:1.9; }
     .track-list { list-style: none; margin:0; padding:0; border-top:1px solid var(--line); }
     .track { border-bottom: 1px solid var(--line); min-height:49px; padding:10px 12px; display:grid; grid-template-columns:2ch minmax(0,1fr) auto; align-items:center; gap:12px; }
     .track.is-title { background: var(--blue-wash); }
@@ -231,8 +237,8 @@
       .member-meta .member-name { margin-top: 4px; }
       .you { padding: 17px 16px; gap:10px; align-items:flex-start; flex-direction:column; }
       .you strong { font-size: 22px; }
-      .album-grid { grid-template-columns: 1fr; gap:24px; }
-      .album-info h3 { font-size: clamp(2.25rem,11vw,2.6875rem); }
+      .album-grid { grid-template-columns:1fr; grid-template-areas:"heading" "cover" "info"; row-gap:20px; }
+      .album-heading h3 { font-size:clamp(2.25rem,11vw,2.6875rem); }
       .schedule-row { grid-template-columns: 56px 1fr; gap:12px; padding:18px 2px; }
       .schedule-row .date { font-size: 28px; }
       .schedule-row .event { font-size: .9375rem; }
@@ -272,18 +278,12 @@
         <a href="#home" aria-current="location">HOME</a><a href="#profile">PROFILE</a><a href="#discography">DISCOGRAPHY</a><a href="#schedule">SCHEDULE</a><a href="#media">MEDIA</a><a href="#notice">NOTICE</a>
       </nav>
       <div class="head-actions">
-        <div class="bgm-control">
-          <button type="button" class="bgm-button" id="bgm-toggle" aria-label="배경음악" aria-pressed="false" aria-controls="site-bgm">
-            <span class="bgm-icon" aria-hidden="true"><span class="bgm-play"></span><span class="bgm-pause"></span></span>
-            <span>BGM</span>
-          </button>
-          <p class="bgm-status" id="bgm-status" role="status"></p>
-        </div>
+        <a class="listen-link" href="#discography">노래 듣기</a>
         <button type="button" class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M19 5 5 19"/></svg></button>
       </div>
     </div>
   </header>
-  <audio id="site-bgm" preload="none" hidden></audio>
+  <audio id="site-bgm" preload="none" loop hidden></audio>
   <main id="home">
     <section class="hero">
       <div class="wrap">
@@ -325,12 +325,24 @@
           <div>
             <span class="sub">02 / OUR MUSIC</span><h2>DISCOGRAPHY</h2>
           </div>
-          <p>A-ONE이 세상에 보내는 첫 번째 신호.</p>
+          <div>
+            <p>A-ONE이 세상에 보내는 첫 번째 신호.</p>
+            <div class="release-nav" role="group" aria-label="앨범 넘기기" hidden>
+              <button type="button" data-release-step="-1" aria-controls="release-list" aria-label="이전 앨범">‹</button>
+              <button type="button" data-release-step="1" aria-controls="release-list" aria-label="다음 앨범">›</button>
+            </div>
+          </div>
         </div>
-        <div class="album-grid">
+        <div class="release-list" id="release-list">
+        <article class="album-grid" aria-labelledby="blue-signal-title">
+          <div class="album-heading">
+            <span class="eyebrow">DEBUT MINI ALBUM</span><h3 id="blue-signal-title" tabindex="-1">BLUE SIGNAL</h3>
+            <button class="album-play" type="button" data-track="청춘과속" data-audio="./assets/audio/youth-overdrive.mp3" aria-controls="site-bgm" hidden><span class="album-play-icon" aria-hidden="true"></span><span class="album-play-label">청춘과속 듣기</span></button>
+            <p class="album-audio-status" role="status"></p>
+          </div>
           <img class="cover" width="1254" height="1254" decoding="async" loading="lazy" src="./assets/albums/blue-signal.webp" alt="A-ONE BLUE SIGNAL 데뷔 미니앨범 재킷">
           <div class="album-info">
-            <span class="eyebrow">DEBUT MINI ALBUM</span><h3>BLUE SIGNAL</h3><p class="desc">미완성이기에 더욱 눈부신 청춘.<br>서로 다른 다섯 개의 발걸음이 하나의 방향을 향해 달려가기 시작한다. 청량한 밴드 사운드와 질주하는 멜로디로 전하는 A-ONE의 첫 이야기.</p>
+            <p class="desc">미완성이기에 더욱 눈부신 청춘.<br>서로 다른 다섯 개의 발걸음이 하나의 방향을 향해 달려가기 시작한다. 청량한 밴드 사운드와 질주하는 멜로디로 전하는 A-ONE의 첫 이야기.</p>
             <ol class="track-list" role="list" aria-label="BLUE SIGNAL 트랙 목록">
               <li class="track"><span class="track-number">01</span><span class="track-name">First Breath</span></li>
               <li>
@@ -490,6 +502,7 @@ Oh, oh-oh<br>
             </ol>
             <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p>
           </div>
+        </article>
         </div>
       </div>
     </section>
@@ -613,9 +626,6 @@ Oh, oh-oh<br>
   </dialog>
   <script>
     // 챗봇 링크는 공개 URL이 생기면 입력하세요.
-    // MP3 파일을 이 경로에 두면 첫 재생 시 불러옵니다.
-    const BGM_AUDIO = './assets/audio/youth-overdrive.mp3';
-    const BGM_START = 47;
     const PLAY_URL = '';
 
     const commonQuestions = [
@@ -980,58 +990,135 @@ Oh, oh-oh<br>
     }
 
     function setupLyricsClose() {
-      const track = document.querySelector('.title-track');
-      const summary = track.querySelector('summary');
-      const button = track.querySelector('.lyrics-close');
+      for (const button of document.querySelectorAll('.lyrics-close')) {
+        const track = button.closest('details');
+        const summary = track.querySelector('summary');
 
-      button.addEventListener('click', () => {
-        track.open = false;
-        summary.focus({ preventScroll: true });
-        summary.scrollIntoView({ block: 'start' });
-      });
-      button.hidden = false;
+        button.addEventListener('click', () => {
+          track.open = false;
+          summary.focus({ preventScroll: true });
+          summary.scrollIntoView({ block: 'start' });
+        });
+        button.hidden = false;
+      }
     }
 
-    function setupBackgroundMusic() {
-      const button = document.getElementById('bgm-toggle');
+    function setupAlbumPlayback() {
       const audio = document.getElementById('site-bgm');
-      const status = document.getElementById('bgm-status');
+      const buttons = document.querySelectorAll('.album-play');
+      let currentButton;
 
       function syncPlaybackState() {
-        button.setAttribute('aria-pressed', String(!audio.paused && !audio.ended));
+        for (const button of buttons) {
+          const playing = currentButton === button && !audio.paused && !audio.ended && !audio.error;
+          button.classList.toggle('is-playing', playing);
+          const action = playing ? '일시정지' : '듣기';
+          button.querySelector('.album-play-label').textContent = `${button.dataset.track} ${action}`;
+        }
       }
 
       for (const event of ['play', 'pause', 'ended', 'error']) {
         audio.addEventListener(event, syncPlaybackState);
       }
 
-      button.addEventListener('click', async () => {
-        status.textContent = '';
+      for (const button of buttons) {
+        const status = button.closest('.album-heading').querySelector('.album-audio-status');
 
-        if (!audio.paused && !audio.ended) {
-          audio.pause();
-          return;
+        button.addEventListener('click', async () => {
+          status.textContent = '';
+
+          if (currentButton === button && !audio.paused && !audio.ended && !audio.error) {
+            audio.pause();
+            return;
+          }
+
+          if (currentButton !== button || audio.error) {
+            currentButton = button;
+            audio.src = button.dataset.audio;
+            syncPlaybackState();
+          }
+
+          try {
+            await audio.play();
+          } catch (error) {
+            if (error.name === 'AbortError' || currentButton !== button) return;
+            status.textContent = '음원을 불러오지 못했어요.';
+            syncPlaybackState();
+          }
+        });
+        button.hidden = false;
+      }
+    }
+
+    function setupReleaseCarousel() {
+      const list = document.getElementById('release-list');
+      const releases = [...list.children];
+      if (releases.length < 2) return;
+
+      const navigation = document.querySelector('.release-nav');
+      const previous = navigation.querySelector('[data-release-step="-1"]');
+      const next = navigation.querySelector('[data-release-step="1"]');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      let swipeStart;
+      let motion;
+
+      function updateArrows() {
+        previous.setAttribute('aria-disabled', String(current === 0));
+        next.setAttribute('aria-disabled', String(current === releases.length - 1));
+      }
+
+      function moveRelease(step) {
+        const incoming = releases[current + step];
+        if (!incoming) return;
+
+        const outgoing = releases[current];
+        const restoreFocus = outgoing.contains(document.activeElement);
+        motion?.cancel();
+        outgoing.hidden = true;
+        incoming.hidden = false;
+        current += step;
+        updateArrows();
+
+        if (restoreFocus) incoming.querySelector('h3').focus({ preventScroll: true });
+        if (!reducedMotion.matches) {
+          motion = incoming.animate([
+            { transform: `translateX(${step * 16}%)`, opacity: .45 },
+            { transform: 'translateX(0)', opacity: 1 }
+          ], { duration: 280, easing: 'cubic-bezier(.22,.7,.2,1)' });
         }
+      }
 
-        const needsSource = !audio.hasAttribute('src') || audio.error;
-        if (needsSource) audio.src = BGM_AUDIO;
+      previous.addEventListener('click', () => moveRelease(-1));
+      next.addEventListener('click', () => moveRelease(1));
+      list.addEventListener('touchstart', event => {
+        swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+      }, { passive: true });
+      list.addEventListener('touchcancel', () => { swipeStart = undefined; }, { passive: true });
+      list.addEventListener('touchend', event => {
+        const start = swipeStart;
+        swipeStart = undefined;
+        const end = event.changedTouches[0];
+        if (!start || end.identifier !== start.identifier) return;
 
-        // Set the initial seek before play() so both happen in the same gesture.
-        if (needsSource || audio.ended) audio.currentTime = BGM_START;
-        try {
-          await audio.play();
-        } catch (error) {
-          if (error.name === 'AbortError') return;
-          status.textContent = '음원을 불러오지 못했어요.';
-          syncPlaybackState();
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 45 && Math.abs(horizontal) > Math.abs(vertical) * 1.4) {
+          moveRelease(horizontal < 0 ? 1 : -1);
         }
-      });
+      }, { passive: true });
+
+      for (const release of releases.slice(1)) release.hidden = true;
+      list.classList.add('can-swipe');
+      updateArrows();
+      navigation.hidden = false;
     }
 
     renderMemberCards();
     setupOptionalContent();
     setupLyricsClose();
-    setupBackgroundMusic();
+    setupAlbumPlayback();
+    setupReleaseCarousel();
     highlightCurrentSection();
     window.addEventListener('scroll', highlightCurrentSection, { passive: true });
     window.addEventListener('resize', highlightCurrentSection);
