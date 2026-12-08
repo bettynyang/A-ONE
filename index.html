@@ -102,6 +102,7 @@
     .release-list.can-swipe { touch-action:pan-y pinch-zoom; }
     .album-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); grid-template-areas:"cover heading" "cover info"; grid-template-rows:auto 1fr; column-gap:clamp(30px,6vw,90px); row-gap:20px; align-items:start; }
     .album-grid > .cover { grid-area:cover; height:auto; border:1px solid var(--line); width:100%; aspect-ratio:1; object-fit:cover; }
+    .cover-placeholder { background:var(--pale-sky); }
     .album-heading { grid-area:heading; }
     .album-heading h3 { font-size:clamp(38px,5vw,67px); letter-spacing:-.065em; line-height:1.05; margin:14px 0; }
     .album-play { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 15px; border:1px solid var(--deep); border-radius:7px; background:var(--deep); color:#fff; font-size:.9375rem; font-weight:800; }
@@ -370,8 +371,8 @@ Can you hear my signal?</p>
                       <h5>[YU]</h5>
                       <p>창문 너머로 번지는 빛<br>
 유난히 푸르던 하늘<br>
-아무것도 가진 게 없어<br>
-두려울 것도 없었어</p>
+가빠진 숨결을 따라서<br>
+바람이 등을 밀어줘</p>
                     </div>
                     <div class="lyric-verse">
                       <h5>[USER]</h5>
@@ -501,6 +502,17 @@ Oh, oh-oh<br>
               <li class="track"><span class="track-number">05</span><span class="track-name">Offline</span></li>
             </ol>
             <p class="credits">TITLE TRACK · COMPOSED &amp; ARRANGED BY YU</p>
+          </div>
+        </article>
+        <article class="album-grid" aria-labelledby="single-preview-title">
+          <div class="album-heading">
+            <span class="eyebrow">DIGITAL SINGLE</span><h3 id="single-preview-title" tabindex="-1">디지털싱글앨범</h3>
+          </div>
+          <div class="cover cover-placeholder" aria-hidden="true"></div>
+          <div class="album-info">
+            <ol class="track-list" role="list" aria-label="디지털싱글앨범 트랙 목록">
+              <li class="track"><span class="track-number">01</span><span class="track-name">Blue Hour</span></li>
+            </ol>
           </div>
         </article>
         </div>
