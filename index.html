@@ -180,6 +180,8 @@
     .media-art.mv::before,.media-art.mv::after { content:none; }
     .media-card h4 { font-size: 15px; margin:13px 0 4px; }
     .media-card p { font-size: 12px; color:var(--muted); }
+    .media-video-link { display:block; }
+    .media-video-link:hover h4,.media-video-link:focus-visible h4 { text-decoration:underline; text-underline-offset:3px; }
     .notice-list { border-top: 2px solid var(--ink); }
     .notice-list details { border-bottom: 1px solid var(--line); }
     .notice-list summary { list-style: none; display:flex; align-items:center; gap:18px; padding:20px 4px; cursor:pointer; }
@@ -702,10 +704,13 @@ Every night, every star<br>
             <h4>[A-ONE LOG] 저희가 직접 밥을 해 먹으라고요?</h4><p>자체 콘텐츠 · 공개 예정</p>
           </article>
           <article class="media-card">
-            <div class="media-art mv">
-              <img src="./assets/media/youth-overdrive-mv.webp" width="1672" height="941" loading="lazy" decoding="async" alt="노을과 조명이 비치는 붉은 운동장 트랙 옆에 흰 글씨로 쓴 청춘과속">
-            </div>
-            <h4>청춘과속 (靑春過速) Official Music Video</h4><p>뮤직비디오</p>
+            <a class="media-video-link" href="https://youtu.be/nSv6HdLZGrk" target="_blank" rel="noopener" aria-labelledby="youth-overdrive-mv-title">
+              <div class="media-art mv">
+                <img src="./assets/media/youth-overdrive-mv.webp" width="1672" height="941" loading="lazy" decoding="async" alt="노을과 조명이 비치는 붉은 운동장 트랙 옆에 흰 글씨로 쓴 청춘과속">
+              </div>
+              <h4 id="youth-overdrive-mv-title">청춘과속 (靑春過速) Official Music Video</h4>
+            </a>
+            <p>뮤직비디오</p>
           </article>
         </div>
       </div>
